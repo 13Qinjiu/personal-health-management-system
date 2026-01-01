@@ -1,0 +1,114 @@
+@startuml 登录注册模块-实体与DTO类
+
+' 实体类
+class AppUser {
+    - id: Long
+    - userName: String
+    - password: String
+    - name: String
+    - phoneNumber: String
+    - email: String
+    - openId: String
+    - roleType: Integer
+    - createTime: Date
+    + getId(): Long
+    + setId(id: Long): void
+    + getUserName(): String
+    + setUserName(userName: String): void
+    + getPassword(): String
+    + setPassword(password: String): void
+    + getName(): String
+    + setName(name: String): void
+    + getPhoneNumber(): String
+    + setPhoneNumber(phoneNumber: String): void
+    + getEmail(): String
+    + setEmail(email: String): void
+    + getOpenId(): String
+    + setOpenId(openId: String): void
+    + getRoleType(): Integer
+    + setRoleType(roleType: Integer): void
+    + getCreateTime(): Date
+    + setCreateTime(createTime: Date): void
+}
+
+' DTO类
+class AppUserDto {
+    - id: Long
+    - userName: String
+    - password: String
+    - name: String
+    - phoneNumber: String
+    - email: String
+    - openId: String
+    - wxCode: String
+    - roleType: Integer
+    - code: String
+    - oldPassword: String
+    + getId(): Long
+    + setId(id: Long): void
+    + getUserName(): String
+    + setUserName(userName: String): void
+    + getPassword(): String
+    + setPassword(password: String): void
+    + getName(): String
+    + setName(name: String): void
+    + getPhoneNumber(): String
+    + setPhoneNumber(phoneNumber: String): void
+    + getEmail(): String
+    + setEmail(email: String): void
+    + getOpenId(): String
+    + setOpenId(openId: String): void
+    + getWxCode(): String
+    + setWxCode(wxCode: String): void
+    + getRoleType(): Integer
+    + setRoleType(roleType: Integer): void
+    + getCode(): String
+    + setCode(code: String): void
+    + getOldPassword(): String
+    + setOldPassword(oldPassword: String): void
+}
+
+' 响应数据类
+class ResponseData<T> {
+    - data: T
+    - message: String
+    - success: Boolean
+    + getData(): T
+    + setData(data: T): void
+    + getMessage(): String
+    + setMessage(message: String): void
+    + getSuccess(): Boolean
+    + setSuccess(success: Boolean): void
+    + {static} GetResponseDataInstance(data: T, message: String, success: Boolean): ResponseData<T>
+}
+
+' 异常类
+class CustomException {
+    - message: String
+    + CustomException(message: String)
+    + getMessage(): String
+}
+
+' 关系
+AppUserDto ..> AppUser : 转换映射
+ResponseData <-- AppUserController : 返回
+CustomException <-- AppUserServiceImpl : 抛出
+
+note right of AppUser
+  数据库实体类
+  存储用户基本信息
+end note
+
+note right of AppUserDto
+  数据传输对象
+  用于前后端数据交互
+  包含验证码、旧密码等
+  临时字段
+end note
+
+note right of ResponseData
+  统一响应格式
+  封装返回数据
+end note
+
+@enduml

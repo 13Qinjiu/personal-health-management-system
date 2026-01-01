@@ -1,0 +1,262 @@
+@startuml 健康管理模块-服务层与控制器
+
+' 健康指标分类控制器
+class HealthIndicatorTypeController {
+    - HealthIndicatorTypeService HealthIndicatorTypeService
+    - HealthIndicatorTypeMapper HealthIndicatorTypeMapper
+    + List(input: HealthIndicatorTypePagedInput): PagedResult<HealthIndicatorTypeDto>
+    + Get(input: HealthIndicatorTypePagedInput): HealthIndicatorTypeDto
+    + CreateOrEdit(input: HealthIndicatorTypeDto): HealthIndicatorTypeDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+    + CommUserHealthIndicatorList(input: HealthIndicatorTypePagedInput): PagedResult<UserHealthIndicatorTypeDto>
+    + UserHealthIndicatorList(input: HealthIndicatorTypePagedInput): PagedResult<UserHealthIndicatorTypeDto>
+}
+
+' 健康指标分类服务接口
+interface HealthIndicatorTypeService {
+    + List(input: HealthIndicatorTypePagedInput): PagedResult<HealthIndicatorTypeDto>
+    + Get(input: HealthIndicatorTypePagedInput): HealthIndicatorTypeDto
+    + CreateOrEdit(input: HealthIndicatorTypeDto): HealthIndicatorTypeDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+    + CommUserHealthIndicatorList(input: HealthIndicatorTypePagedInput): PagedResult<UserHealthIndicatorTypeDto>
+    + UserHealthIndicatorList(input: HealthIndicatorTypePagedInput): PagedResult<UserHealthIndicatorTypeDto>
+}
+
+' 健康指标分类服务实现类
+class HealthIndicatorTypeServiceImpl {
+    - HealthIndicatorTypeMapper HealthIndicatorTypeMapper
+    + List(input: HealthIndicatorTypePagedInput): PagedResult<HealthIndicatorTypeDto>
+    + Get(input: HealthIndicatorTypePagedInput): HealthIndicatorTypeDto
+    + CreateOrEdit(input: HealthIndicatorTypeDto): HealthIndicatorTypeDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+    + CommUserHealthIndicatorList(input: HealthIndicatorTypePagedInput): PagedResult<UserHealthIndicatorTypeDto>
+    + UserHealthIndicatorList(input: HealthIndicatorTypePagedInput): PagedResult<UserHealthIndicatorTypeDto>
+}
+
+' 健康指标控制器
+class HealthIndicatorController {
+    - HealthIndicatorService HealthIndicatorService
+    - HealthIndicatorMapper HealthIndicatorMapper
+    + List(input: HealthIndicatorPagedInput): PagedResult<HealthIndicatorDto>
+    + Get(input: HealthIndicatorPagedInput): HealthIndicatorDto
+    + CreateOrEdit(input: HealthIndicatorDto): HealthIndicatorDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+    + UserAddCommIndicator(input: HealthIndicatorDto): void
+    + UserCancelCommIndicator(input: HealthIndicatorDto): void
+    + UserRemoveIndicator(input: HealthIndicatorDto): void
+    + UserCreateOrEditIndicator(input: HealthIndicatorDto): void
+}
+
+' 健康指标服务接口
+interface HealthIndicatorService {
+    + List(input: HealthIndicatorPagedInput): PagedResult<HealthIndicatorDto>
+    + Get(input: HealthIndicatorPagedInput): HealthIndicatorDto
+    + CreateOrEdit(input: HealthIndicatorDto): HealthIndicatorDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+    + UserAddCommIndicator(input: HealthIndicatorDto): void
+    + UserCancelCommIndicator(input: HealthIndicatorDto): void
+    + UserRemoveIndicator(input: HealthIndicatorDto): void
+    + UserCreateOrEditIndicator(input: HealthIndicatorDto): void
+}
+
+' 健康指标服务实现类
+class HealthIndicatorServiceImpl {
+    - HealthIndicatorMapper HealthIndicatorMapper
+    - HealthIndicatorTypeMapper HealthIndicatorTypeMapper
+    + List(input: HealthIndicatorPagedInput): PagedResult<HealthIndicatorDto>
+    + Get(input: HealthIndicatorPagedInput): HealthIndicatorDto
+    + CreateOrEdit(input: HealthIndicatorDto): HealthIndicatorDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+    + UserAddCommIndicator(input: HealthIndicatorDto): void
+    + UserCancelCommIndicator(input: HealthIndicatorDto): void
+    + UserRemoveIndicator(input: HealthIndicatorDto): void
+    + UserCreateOrEditIndicator(input: HealthIndicatorDto): void
+}
+
+' 健康指标记录控制器
+class HealthIndicatorRecordController {
+    - HealthIndicatorRecordService HealthIndicatorRecordService
+    - HealthIndicatorRecordMapper HealthIndicatorRecordMapper
+    + List(input: HealthIndicatorRecordPagedInput): PagedResult<HealthIndicatorRecordDto>
+    + Get(input: HealthIndicatorRecordPagedInput): HealthIndicatorRecordDto
+    + CreateOrEdit(input: HealthIndicatorRecordDto): HealthIndicatorRecordDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+    + BatchAdd(input: List<HealthIndicatorRecordDto>): void
+    + TodayRecordList(input: HealthIndicatorRecordPagedInput): List<TodayHealthIndicatorRecordDto>
+    + RecordListStatistics(input: HealthIndicatorRecordPagedInput): List<HealthIndicatorRecordGroupDto>
+}
+
+' 健康指标记录服务接口
+interface HealthIndicatorRecordService {
+    + List(input: HealthIndicatorRecordPagedInput): PagedResult<HealthIndicatorRecordDto>
+    + Get(input: HealthIndicatorRecordPagedInput): HealthIndicatorRecordDto
+    + CreateOrEdit(input: HealthIndicatorRecordDto): HealthIndicatorRecordDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+    + BatchAdd(input: List<HealthIndicatorRecordDto>): void
+    + TodayRecordList(input: HealthIndicatorRecordPagedInput): List<TodayHealthIndicatorRecordDto>
+    + RecordListStatistics(input: HealthIndicatorRecordPagedInput): List<HealthIndicatorRecordGroupDto>
+}
+
+' 健康指标记录服务实现类
+class HealthIndicatorRecordServiceImpl {
+    - HealthIndicatorRecordMapper HealthIndicatorRecordMapper
+    - HealthIndicatorMapper HealthIndicatorMapper
+    - HealthIndicatorTypeMapper HealthIndicatorTypeMapper
+    - AppUserMapper AppUserMapper
+    + List(input: HealthIndicatorRecordPagedInput): PagedResult<HealthIndicatorRecordDto>
+    + Get(input: HealthIndicatorRecordPagedInput): HealthIndicatorRecordDto
+    + CreateOrEdit(input: HealthIndicatorRecordDto): HealthIndicatorRecordDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+    + BatchAdd(input: List<HealthIndicatorRecordDto>): void
+    + TodayRecordList(input: HealthIndicatorRecordPagedInput): List<TodayHealthIndicatorRecordDto>
+    + RecordListStatistics(input: HealthIndicatorRecordPagedInput): List<HealthIndicatorRecordGroupDto>
+}
+
+' 健康知识控制器
+class HealthArticleController {
+    - HealthArticleService HealthArticleService
+    - HealthArticleMapper HealthArticleMapper
+    + List(input: HealthArticlePagedInput): PagedResult<HealthArticleDto>
+    + Get(input: HealthArticlePagedInput): HealthArticleDto
+    + CreateOrEdit(input: HealthArticleDto): HealthArticleDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+    + Audit(input: HealthArticleDto): void
+    + AddViewCount(input: HealthArticleDto): void
+    + RecommendList(input: HealthArticlePagedInput): List<HealthArticleDto>
+}
+
+' 健康知识服务接口
+interface HealthArticleService {
+    + List(input: HealthArticlePagedInput): PagedResult<HealthArticleDto>
+    + Get(input: HealthArticlePagedInput): HealthArticleDto
+    + CreateOrEdit(input: HealthArticleDto): HealthArticleDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+    + Audit(input: HealthArticleDto): void
+    + AddViewCount(input: HealthArticleDto): void
+    + RecommendList(input: HealthArticlePagedInput): List<HealthArticleDto>
+}
+
+' 健康知识服务实现类
+class HealthArticleServiceImpl {
+    - HealthArticleMapper HealthArticleMapper
+    - HealthArticleTypeMapper HealthArticleTypeMapper
+    - AppUserMapper AppUserMapper
+    + List(input: HealthArticlePagedInput): PagedResult<HealthArticleDto>
+    + Get(input: HealthArticlePagedInput): HealthArticleDto
+    + CreateOrEdit(input: HealthArticleDto): HealthArticleDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+    + Audit(input: HealthArticleDto): void
+    + AddViewCount(input: HealthArticleDto): void
+    + RecommendList(input: HealthArticlePagedInput): List<HealthArticleDto>
+}
+
+' 健康提醒控制器
+class HealthNoticeController {
+    - HealthNoticeService HealthNoticeService
+    - HealthNoticeMapper HealthNoticeMapper
+    + List(input: HealthNoticePagedInput): PagedResult<HealthNoticeDto>
+    + Get(input: HealthNoticePagedInput): HealthNoticeDto
+    + CreateOrEdit(input: HealthNoticeDto): HealthNoticeDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+}
+
+' 健康提醒服务接口
+interface HealthNoticeService {
+    + List(input: HealthNoticePagedInput): PagedResult<HealthNoticeDto>
+    + Get(input: HealthNoticePagedInput): HealthNoticeDto
+    + CreateOrEdit(input: HealthNoticeDto): HealthNoticeDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+}
+
+' 健康提醒服务实现类
+class HealthNoticeServiceImpl {
+    - HealthNoticeMapper HealthNoticeMapper
+    - AppUserMapper AppUserMapper
+    + List(input: HealthNoticePagedInput): PagedResult<HealthNoticeDto>
+    + Get(input: HealthNoticePagedInput): HealthNoticeDto
+    + CreateOrEdit(input: HealthNoticeDto): HealthNoticeDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+}
+
+' 关系
+HealthIndicatorTypeController --> HealthIndicatorTypeService : 调用服务方法
+HealthIndicatorTypeService <|.. HealthIndicatorTypeServiceImpl : 实现
+HealthIndicatorTypeServiceImpl --> HealthIndicatorTypeMapper : 数据库操作
+HealthIndicatorTypeMapper ..> HealthIndicatorType : 操作
+
+HealthIndicatorController --> HealthIndicatorService : 调用服务方法
+HealthIndicatorService <|.. HealthIndicatorServiceImpl : 实现
+HealthIndicatorServiceImpl --> HealthIndicatorMapper : 数据库操作
+HealthIndicatorServiceImpl --> HealthIndicatorTypeMapper : 查询分类
+HealthIndicatorMapper ..> HealthIndicator : 操作
+
+HealthIndicatorRecordController --> HealthIndicatorRecordService : 调用服务方法
+HealthIndicatorRecordService <|.. HealthIndicatorRecordServiceImpl : 实现
+HealthIndicatorRecordServiceImpl --> HealthIndicatorRecordMapper : 数据库操作
+HealthIndicatorRecordServiceImpl --> HealthIndicatorMapper : 查询指标
+HealthIndicatorRecordServiceImpl --> HealthIndicatorTypeMapper : 查询分类
+HealthIndicatorRecordServiceImpl --> AppUserMapper : 查询用户
+HealthIndicatorRecordMapper ..> HealthIndicatorRecord : 操作
+
+HealthArticleController --> HealthArticleService : 调用服务方法
+HealthArticleService <|.. HealthArticleServiceImpl : 实现
+HealthArticleServiceImpl --> HealthArticleMapper : 数据库操作
+HealthArticleServiceImpl --> HealthArticleTypeMapper : 查询分类
+HealthArticleServiceImpl --> AppUserMapper : 查询用户
+HealthArticleMapper ..> HealthArticle : 操作
+
+HealthNoticeController --> HealthNoticeService : 调用服务方法
+HealthNoticeService <|.. HealthNoticeServiceImpl : 实现
+HealthNoticeServiceImpl --> HealthNoticeMapper : 数据库操作
+HealthNoticeServiceImpl --> AppUserMapper : 查询用户
+HealthNoticeMapper ..> HealthNotice : 操作
+
+note top of HealthIndicatorTypeController
+  健康指标分类管理控制器
+  RESTful API
+  支持公用和私有分类
+  包含用户分类查询
+end note
+
+note top of HealthIndicatorController
+  健康指标管理控制器
+  RESTful API
+  支持用户添加公共指标
+  支持用户自定义指标
+end note
+
+note top of HealthIndicatorRecordController
+  健康指标记录管理控制器
+  RESTful API
+  包含批量添加和统计功能
+end note
+
+note top of HealthArticleController
+  健康知识管理控制器
+  RESTful API
+  包含审核和推荐功能
+  基于内容和协同过滤推荐
+end note
+
+note top of HealthNoticeController
+  健康提醒管理控制器
+  RESTful API
+  支持定时提醒功能
+end note
+
+@enduml

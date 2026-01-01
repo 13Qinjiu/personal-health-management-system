@@ -1,0 +1,134 @@
+@startuml 3.2-饮食管理顺序图
+
+actor "用户" as User
+participant "饮食管理页面" as DietPage
+participant "Axios" as Axios
+participant "FoodController" as FoodController
+participant "RecipeController" as RecipeController
+participant "FoodService" as FoodService
+participant "RecipeService" as RecipeService
+participant "FoodMapper" as FoodMapper
+participant "RecipeMapper" as RecipeMapper
+participant "MySQL数据库" as MySQL
+
+== 食物查询流程 ==
+
+User -> DietPage : 点击食物管理
+DietPage -> Axios : 发送食物列表请求\nGET /Food/List
+Axios -> FoodController : HTTP请求
+FoodController -> FoodService : list(input)
+FoodService -> FoodMapper : selectPage(input)
+FoodMapper -> MySQL : SELECT * FROM food\nWHERE name LIKE ? AND category_id = ?\nLIMIT ?, ?
+MySQL --> FoodMapper : 食物数据列表
+FoodMapper --> FoodService : Page<Food>对象
+FoodService -> FoodService : 转换为DTO
+FoodService --> FoodController : PagedResult<FoodDto>
+FoodController --> Axios : JSON响应
+Axios --> DietPage : 返回数据
+DietPage -> DietPage : 渲染食物列表
+DietPage --> User : 显示食物列表
+
+== 食物添加流程 ==
+
+User -> DietPage : 点击添加食物
+DietPage -> DietPage : 显示添加对话框
+User -> DietPage : 输入食物信息\n(名称、分类、单位、热量等)
+DietPage -> DietPage : 表单验证
+DietPage -> Axios : 发送添加请求\nPOST /Food/CreateOrEdit
+Axios -> FoodController : HTTP请求
+FoodController -> FoodService : createOrEdit(input)
+FoodService -> FoodService : 验证数据
+FoodService -> FoodMapper : insert(food)
+FoodMapper -> MySQL : INSERT INTO food VALUES (...)
+MySQL --> FoodMapper : 插入成功
+FoodMapper --> FoodService : 返回ID
+FoodService -> FoodService : 转换为DTO
+FoodService --> FoodController : FoodDto
+FoodController --> Axios : JSON响应
+Axios --> DietPage : 返回数据
+DietPage -> DietPage : 刷新列表
+DietPage -> DietPage : 关闭对话框
+DietPage --> User : 添加成功
+
+== 食谱推荐流程 ==
+
+User -> DietPage : 点击食谱推荐
+DietPage -> Axios : 发送推荐请求\nPOST /Recipe/RecommendList
+Axios -> RecipeController : HTTP请求
+RecipeController -> RecipeService : recommendList(input)
+RecipeService -> RecipeService : 获取用户饮食记录
+RecipeService -> RecipeService : 计算用户偏好
+RecipeService -> RecipeService : 协同过滤推荐算法
+RecipeService -> RecipeMapper : selectRecommend(input)
+RecipeMapper -> MySQL : SELECT * FROM recipe\nWHERE category_id IN (...)\nORDER BY view_count DESC\nLIMIT 10
+MySQL --> RecipeMapper : 食谱列表
+RecipeMapper --> RecipeService : List<Recipe>对象
+RecipeService -> RecipeService : 计算相似度
+RecipeService -> RecipeService : 排序并返回
+RecipeService --> RecipeController : List<RecipeDto>
+RecipeController --> Axios : JSON响应
+Axios --> DietPage : 返回数据
+DietPage -> DietPage : 渲染推荐食谱
+DietPage --> User : 显示推荐食谱
+
+== 饮食记录添加流程 ==
+
+User -> DietPage : 点击添加饮食记录
+DietPage -> DietPage : 显示添加对话框
+User -> DietPage : 选择食物
+DietPage -> Axios : 发送食物列表请求\nGET /Food/List
+Axios -> FoodController : HTTP请求
+FoodController -> FoodService : list(input)
+FoodService -> FoodMapper : selectPage(input)
+FoodMapper -> MySQL : SELECT * FROM food
+MySQL --> FoodMapper : 食物数据
+FoodMapper --> FoodService : Page<Food>
+FoodService --> FoodController : PagedResult<FoodDto>
+FoodController --> Axios : JSON响应
+Axios --> DietPage : 返回数据
+DietPage -> DietPage : 显示食物选择器
+User -> DietPage : 选择食物并输入数量
+DietPage -> DietPage : 计算总热量
+DietPage -> Axios : 发送添加记录请求\nPOST /DietRecord/CreateOrEdit
+Axios -> RecipeController : HTTP请求
+RecipeController -> RecipeService : createDietRecord(input)
+RecipeService -> RecipeService : 计算营养信息
+RecipeService -> RecipeMapper : insertDietRecord(record)
+RecipeMapper -> MySQL : INSERT INTO diet_record VALUES (...)
+MySQL --> RecipeMapper : 插入成功
+RecipeMapper --> RecipeService : 返回ID
+RecipeService -> RecipeService : 转换为DTO
+RecipeService --> RecipeController : DietRecordDto
+RecipeController --> Axios : JSON响应
+Axios --> DietPage : 返回数据
+DietPage -> DietPage : 刷新记录列表
+DietPage -> DietPage : 关闭对话框
+DietPage --> User : 记录添加成功
+
+== 饮食统计流程 ==
+
+User -> DietPage : 点击饮食统计
+DietPage -> Axios : 发送统计请求\nPOST /DietRecord/Statistics
+Axios -> RecipeController : HTTP请求
+RecipeController -> RecipeService : statistics(input)
+RecipeService -> RecipeMapper : selectStatistics(input)
+RecipeMapper -> MySQL : SELECT date, SUM(calories)\nFROM diet_record\nWHERE user_id = ? AND date BETWEEN ? AND ?\nGROUP BY date
+MySQL --> RecipeMapper : 统计数据
+RecipeMapper --> RecipeService : List<DietRecordGroupDto>
+RecipeService -> RecipeService : 计算总热量、平均值
+RecipeService --> RecipeController : 统计结果
+RecipeController --> Axios : JSON响应
+Axios --> DietPage : 返回数据
+DietPage -> DietPage : 渲染统计图表
+DietPage --> User : 显示饮食统计
+
+note over User, MySQL
+  饮食管理流程
+  - 食物CRUD操作
+  - 食谱推荐算法
+  - 饮食记录管理
+  - 饮食统计分析
+  - 营养计算
+end note
+
+@enduml

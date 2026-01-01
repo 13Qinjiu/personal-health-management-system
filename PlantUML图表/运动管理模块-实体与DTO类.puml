@@ -1,0 +1,212 @@
+@startuml 运动管理模块-实体与DTO类
+
+' 运动参考实体类
+class Sport {
+    - id: Long
+    - name: String
+    - cover: String
+    - content: String
+    + getId(): Long
+    + setId(id: Long): void
+    + getName(): String
+    + setName(name: String): void
+    + getCover(): String
+    + setCover(cover: String): void
+    + getContent(): String
+    + setContent(content: String): void
+    + MapToDto(): SportDto
+}
+
+' 运动参考DTO类
+class SportDto {
+    - id: Long
+    - name: String
+    - cover: String
+    - content: String
+    - sportUnits: List<SportUnitDto>
+    + getId(): Long
+    + setId(id: Long): void
+    + getName(): String
+    + setName(name: String): void
+    + getCover(): String
+    + setCover(cover: String): void
+    + getContent(): String
+    + setContent(content: String): void
+    + getSportUnits(): List<SportUnitDto>
+    + setSportUnits(sportUnits: List<SportUnitDto>): void
+    + MapToEntity(): Sport
+}
+
+' 运动单位实体类
+class SportUnit {
+    - id: Long
+    - sportId: Integer
+    - unitName: String
+    - unitValue: Double
+    - calories: Double
+    + getId(): Long
+    + setId(id: Long): void
+    + getSportId(): Integer
+    + setSportId(sportId: Integer): void
+    + getUnitName(): String
+    + setUnitName(unitName: String): void
+    + getUnitValue(): Double
+    + setUnitValue(unitValue: Double): void
+    + getCalories(): Double
+    + setCalories(calories: Double): void
+    + MapToDto(): SportUnitDto
+}
+
+' 运动单位DTO类
+class SportUnitDto {
+    - id: Long
+    - sportId: Integer
+    - unitName: String
+    - unitValue: Double
+    - calories: Double
+    - sportDto: SportDto
+    + getId(): Long
+    + setId(id: Long): void
+    + getSportId(): Integer
+    + setSportId(sportId: Integer): void
+    + getUnitName(): String
+    + setUnitName(unitName: String): void
+    + getUnitValue(): Double
+    + setUnitValue(unitValue: Double): void
+    + getCalories(): Double
+    + setCalories(calories: Double): void
+    + getSportDto(): SportDto
+    + setSportDto(sportDto: SportDto): void
+    + MapToEntity(): SportUnit
+}
+
+' 运动记录实体类
+class SportRecord {
+    - id: Long
+    - sportId: Integer
+    - sportUnitId: Integer
+    - recordUserId: Integer
+    - recordTime: LocalDateTime
+    - recordValue: Integer
+    + getId(): Long
+    + setId(id: Long): void
+    + getSportId(): Integer
+    + setSportId(sportId: Integer): void
+    + getSportUnitId(): Integer
+    + setSportUnitId(sportUnitId: Integer): void
+    + getRecordUserId(): Integer
+    + setRecordUserId(recordUserId: Integer): void
+    + getRecordTime(): LocalDateTime
+    + setRecordTime(recordTime: LocalDateTime): void
+    + getRecordValue(): Integer
+    + setRecordValue(recordValue: Integer): void
+    + MapToDto(): SportRecordDto
+}
+
+' 运动记录DTO类
+class SportRecordDto {
+    - id: Long
+    - sportId: Integer
+    - sportUnitId: Integer
+    - recordUserId: Integer
+    - recordTime: LocalDateTime
+    - recordValue: Integer
+    - recordUserDto: AppUserDto
+    - sportDto: SportDto
+    - sportUnitDto: SportUnitDto
+    + getId(): Long
+    + setId(id: Long): void
+    + getSportId(): Integer
+    + setSportId(sportId: Integer): void
+    + getSportUnitId(): Integer
+    + setSportUnitId(sportUnitId: Integer): void
+    + getRecordUserId(): Integer
+    + setRecordUserId(recordUserId: Integer): void
+    + getRecordTime(): LocalDateTime
+    + setRecordTime(recordTime: LocalDateTime): void
+    + getRecordValue(): Integer
+    + setRecordValue(recordValue: Integer): void
+    + getRecordUserDto(): AppUserDto
+    + setRecordUserDto(recordUserDto: AppUserDto): void
+    + getSportDto(): SportDto
+    + setSportDto(sportDto: SportDto): void
+    + getSportUnitDto(): SportUnitDto
+    + setSportUnitDto(sportUnitDto: SportUnitDto): void
+    + MapToEntity(): SportRecord
+}
+
+' 分页查询输入类
+class SportPagedInput {
+    - id: Integer
+    - name: String
+    - content: String
+    + getId(): Integer
+    + setId(id: Integer): void
+    + getName(): String
+    + setName(name: String): void
+    + getContent(): String
+    + setContent(content: String): void
+}
+
+class SportUnitPagedInput {
+    - id: Integer
+    - sportId: Integer
+    - unitName: String
+    + getId(): Integer
+    + setId(id: Integer): void
+    + getSportId(): Integer
+    + setSportId(sportId: Integer): void
+    + getUnitName(): String
+    + setUnitName(unitName: String): void
+}
+
+class SportRecordPagedInput {
+    - id: Integer
+    - sportId: Integer
+    - sportUnitId: Integer
+    - recordUserId: Integer
+    - recordTimeRange: List<LocalDateTime>
+    + getId(): Integer
+    + setId(id: Integer): void
+    + getSportId(): Integer
+    + setSportId(sportId: Integer): void
+    + getSportUnitId(): Integer
+    + setSportUnitId(sportUnitId: Integer): void
+    + getRecordUserId(): Integer
+    + setRecordUserId(recordUserId: Integer): void
+    + getRecordTimeRange(): List<LocalDateTime>
+    + setRecordTimeRange(recordTimeRange: List<LocalDateTime>): void
+}
+
+' 关系
+SportDto ..> Sport : 转换映射
+SportUnitDto ..> SportUnit : 转换映射
+SportRecordDto ..> SportRecord : 转换映射
+SportPagedInput ..> SportDto : 查询条件
+SportUnitPagedInput ..> SportUnitDto : 查询条件
+SportRecordPagedInput ..> SportRecordDto : 查询条件
+SportDto *-- SportUnitDto : 包含
+SportRecordDto --> SportDto : 关联
+SportRecordDto --> SportUnitDto : 关联
+SportRecordDto --> AppUserDto : 关联
+SportUnitDto --> SportDto : 关联
+
+note right of Sport
+  运动参考实体类
+  存储运动基本信息
+  包含名称、封面、介绍
+end note
+
+note right of SportUnit
+  运动单位实体类
+  管理运动计量单位
+  包含单位值和热量
+end note
+
+note right of SportRecord
+  运动记录实体类
+  记录用户运动数据
+  包含运动、单位、记录人、时间
+end note
+
+@enduml

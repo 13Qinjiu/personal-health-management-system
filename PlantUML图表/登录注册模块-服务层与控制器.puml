@@ -1,0 +1,81 @@
+@startuml 登录注册模块-服务层与控制器
+
+' 控制器类
+class AppUserController {
+    - AppUserService AppUserService
+    + SignIn(input: AppUserDto, request: HttpServletRequest): ResponseData<String>
+    + Register(input: AppUserDto): AppUserDto
+    + ForgetPassword(input: AppUserDto): void
+    + ChangePassword(input: AppUserDto): void
+    + SignInByPhone(input: AppUserDto): ResponseData<String>
+    + GetCurrentUser(): AppUserDto
+    + UpdateCurrentUser(input: AppUserDto): AppUserDto
+}
+
+' 服务接口
+interface AppUserService {
+    + SignIn(input: AppUserDto): String
+    + Register(input: AppUserDto): AppUserDto
+    + ForgetPassword(input: AppUserDto): void
+    + ChangePassword(input: AppUserDto): void
+    + SignInByPhone(input: AppUserDto): String
+    + GetCurrentUser(): AppUserDto
+    + UpdateCurrentUser(input: AppUserDto): AppUserDto
+}
+
+' 服务实现类
+class AppUserServiceImpl {
+    - AppUserMapper AppUserMpper
+    - Caffeine<String, String> smsCodeCache
+    + SignIn(input: AppUserDto): String
+    + Register(input: AppUserDto): AppUserDto
+    + ForgetPassword(input: AppUserDto): void
+    + ChangePassword(input: AppUserDto): void
+    + SignInByPhone(input: AppUserDto): String
+    + GetCurrentUser(): AppUserDto
+    + UpdateCurrentUser(input: AppUserDto): AppUserDto
+    - CreateOrEdit(input: AppUserDto): AppUserDto
+}
+
+' Mapper接口
+interface AppUserMapper {
+    + insert(entity: AppUser): int
+    + updateById(entity: AppUser): int
+    + deleteById(id: Serializable): int
+    + selectById(id: Serializable): AppUser
+    + selectList(wrapper: Wrapper<AppUser>): List<AppUser>
+    + selectCount(wrapper: Wrapper<AppUser>): Long
+}
+
+' 关系
+AppUserController --> AppUserService : 依赖
+AppUserService <|.. AppUserServiceImpl : 实现
+AppUserServiceImpl --> AppUserMapper : 依赖
+AppUserMapper ..> AppUser : 操作
+
+note top of AppUserController
+  RESTful API控制器
+  处理HTTP请求
+  调用服务层方法
+end note
+
+note top of AppUserService
+  服务接口
+  定义业务逻辑规范
+end note
+
+note top of AppUserServiceImpl
+  服务实现类
+  实现核心业务逻辑
+  包含登录、注册、
+  密码管理等功能
+end note
+
+note top of AppUserMapper
+  MyBatis Mapper接口
+  数据库操作接口
+  使用MyBatis-Plus
+  提供CRUD方法
+end note
+
+@enduml

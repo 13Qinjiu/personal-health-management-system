@@ -1,0 +1,108 @@
+@startuml 用户管理模块-服务层与控制器
+
+' 控制器类
+class AppUserController {
+    - AppUserService AppUserService
+    + List(input: AppUserPagedInput): PagedResult<AppUserDto>
+    + CreateOrEdit(input: AppUserDto): AppUserDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+    + Get(input: AppUserPagedInput): AppUserDto
+    + SignIn(input: AppUserDto, request: HttpServletRequest): ResponseData<String>
+    + GetByToken(token: String): AppUserDto
+    + Register(input: AppUserDto): AppUserDto
+    + ForgetPassword(input: AppUserDto): void
+    + ChangePassword(input: AppUserDto): void
+    + ResetPassword(input: AppUserDto): void
+    + Export(query: String, response: HttpServletResponse): void
+    + BindWechat(input: AppUserDto): void
+    + UnbindWechat(input: AppUserDto): void
+    + SendSmsCode(input: AppUserDto): void
+    + SignInByPhone(input: AppUserDto): ResponseData<String>
+}
+
+' 服务接口
+interface AppUserService {
+    + List(input: AppUserPagedInput): PagedResult<AppUserDto>
+    + CreateOrEdit(input: AppUserDto): AppUserDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+    + Get(input: AppUserPagedInput): AppUserDto
+    + SignIn(input: AppUserDto): String
+    + GetByToken(token: String): AppUserDto
+    + Register(input: AppUserDto): AppUserDto
+    + ForgetPassword(input: AppUserDto): void
+    + ChangePassword(input: AppUserDto): void
+    + ResetPassword(input: AppUserDto): void
+    + Export(query: String, response: HttpServletResponse): void
+    + BindWechat(input: AppUserDto): void
+    + UnbindWechat(input: AppUserDto): void
+    + SendSmsCode(phoneNumber: String): void
+    + SignInByPhone(input: AppUserDto): String
+}
+
+' 服务实现类
+class AppUserServiceImpl {
+    - AppUserMapper AppUserMpper
+    - Caffeine<String, String> smsCodeCache
+    + List(input: AppUserPagedInput): PagedResult<AppUserDto>
+    + CreateOrEdit(input: AppUserDto): AppUserDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+    + Get(input: AppUserPagedInput): AppUserDto
+    + SignIn(input: AppUserDto): String
+    + Register(input: AppUserDto): AppUserDto
+    + ForgetPassword(input: AppUserDto): void
+    + ChangePassword(input: AppUserDto): void
+    + ResetPassword(input: AppUserDto): void
+    + Export(query: String, response: HttpServletResponse): void
+    + BindWechat(input: AppUserDto): void
+    + UnbindWechat(input: AppUserDto): void
+    + SendSmsCode(phoneNumber: String): void
+    + SignInByPhone(input: AppUserDto): String
+    - CreateOrEdit(input: AppUserDto): AppUserDto
+    - ValidateUserExists(userName: String, id: Long): void
+}
+
+' Mapper接口
+interface AppUserMapper {
+    + insert(entity: AppUser): int
+    + updateById(entity: AppUser): int
+    + deleteById(id: Serializable): int
+    + selectById(id: Serializable): AppUser
+    + selectList(wrapper: Wrapper<AppUser>): List<AppUser>
+    + selectCount(wrapper: Wrapper<AppUser>): Long
+    + selectPage(page: Page<AppUser>, wrapper: Wrapper<AppUser>): Page<AppUser>
+}
+
+' 关系
+AppUserController --> AppUserService : 依赖
+AppUserService <|.. AppUserServiceImpl : 实现
+AppUserServiceImpl --> AppUserMapper : 依赖
+AppUserMapper ..> AppUser : 操作
+
+note top of AppUserController
+  RESTful API控制器
+  处理用户管理相关请求
+  提供CRUD操作接口
+end note
+
+note top of AppUserService
+  服务接口
+  定义用户管理业务规范
+end note
+
+note top of AppUserServiceImpl
+  服务实现类
+  实现用户管理核心逻辑
+  包含查询、新增、编辑、
+  删除、重置密码等功能
+end note
+
+note top of AppUserMapper
+  MyBatis Mapper接口
+  数据库操作接口
+  支持分页查询
+end note
+
+@enduml

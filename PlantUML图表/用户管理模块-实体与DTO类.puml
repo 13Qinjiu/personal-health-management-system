@@ -1,0 +1,184 @@
+@startuml 用户管理模块-实体与DTO类
+
+' 实体类
+class AppUser {
+    - id: Long
+    - userName: String
+    - password: String
+    - name: String
+    - phoneNumber: String
+    - email: String
+    - birth: Date
+    - imageUrls: String
+    - openId: String
+    - roleType: Integer
+    - createTime: Date
+    + getId(): Long
+    + setId(id: Long): void
+    + getUserName(): String
+    + setUserName(userName: String): void
+    + getPassword(): String
+    + setPassword(password: String): void
+    + getName(): String
+    + setName(name: String): void
+    + getPhoneNumber(): String
+    + setPhoneNumber(phoneNumber: String): void
+    + getEmail(): String
+    + setEmail(email: String): void
+    + getBirth(): Date
+    + setBirth(birth: Date): void
+    + getImageUrls(): String
+    + setImageUrls(imageUrls: String): void
+    + getOpenId(): String
+    + setOpenId(openId: String): void
+    + getRoleType(): Integer
+    + setRoleType(roleType: Integer): void
+    + getCreateTime(): Date
+    + setCreateTime(createTime: Date): void
+}
+
+' DTO类
+class AppUserDto {
+    - id: Long
+    - userName: String
+    - password: String
+    - name: String
+    - phoneNumber: String
+    - email: String
+    - birth: Date
+    - imageUrls: String
+    - openId: String
+    - roleType: Integer
+    - roleTypeFormat: String
+    + getId(): Long
+    + setId(id: Long): void
+    + getUserName(): String
+    + setUserName(userName: String): void
+    + getPassword(): String
+    + setPassword(password: String): void
+    + getName(): String
+    + setName(name: String): void
+    + getPhoneNumber(): String
+    + setPhoneNumber(phoneNumber: String): void
+    + getEmail(): String
+    + setEmail(email: String): void
+    + getBirth(): Date
+    + setBirth(birth: Date): void
+    + getImageUrls(): String
+    + setImageUrls(imageUrls: String): void
+    + getOpenId(): String
+    + setOpenId(openId: String): void
+    + getRoleType(): Integer
+    + setRoleType(roleType: Integer): void
+    + getRoleTypeFormat(): String
+    + setRoleTypeFormat(roleTypeFormat: String): void
+}
+
+' 分页查询输入类
+class AppUserPagedInput {
+    - id: Integer
+    - userName: String
+    - name: String
+    - email: String
+    - phoneNumber: String
+    - roleType: Integer
+    - pageIndex: Integer
+    - pageSize: Integer
+    - sortField: String
+    - sortOrder: String
+    + getId(): Integer
+    + setId(id: Integer): void
+    + getUserName(): String
+    + setUserName(userName: String): void
+    + getName(): String
+    + setName(name: String): void
+    + getEmail(): String
+    + setEmail(email: String): void
+    + getPhoneNumber(): String
+    + setPhoneNumber(phoneNumber: String): void
+    + getRoleType(): Integer
+    + setRoleType(roleType: Integer): void
+    + getPageIndex(): Integer
+    + setPageIndex(pageIndex: Integer): void
+    + getPageSize(): Integer
+    + setPageSize(pageSize: Integer): void
+    + getSortField(): String
+    + setSortField(sortField: String): void
+    + getSortOrder(): String
+    + setSortOrder(sortOrder: String): void
+}
+
+' ID输入类
+class IdInput {
+    - id: Long
+    + getId(): Long
+    + setId(id: Long): void
+}
+
+' 批量ID输入类
+class IdsInput {
+    - ids: List<Long>
+    + getIds(): List<Long>
+    + setIds(ids: List<Long>): void
+}
+
+' 分页结果类
+class PagedResult<T> {
+    - data: List<T>
+    - total: Integer
+    - pageIndex: Integer
+    - pageSize: Integer
+    + getData(): List<T>
+    + setData(data: List<T>): void
+    + getTotal(): Integer
+    + setTotal(total: Integer): void
+    + getPageIndex(): Integer
+    + setPageIndex(pageIndex: Integer): void
+    + getPageSize(): Integer
+    + setPageSize(pageSize: Integer): void
+}
+
+' 响应数据类
+class ResponseData<T> {
+    - data: T
+    - message: String
+    - success: Boolean
+    + getData(): T
+    + setData(data: T): void
+    + getMessage(): String
+    + setMessage(message: String): void
+    + getSuccess(): Boolean
+    + setSuccess(success: Boolean): void
+    + {static} GetResponseDataInstance(data: T, message: String, success: Boolean): ResponseData<T>
+}
+
+' 关系
+AppUserDto ..> AppUser : 转换映射
+AppUserPagedInput ..> AppUserDto : 查询条件
+PagedResult --> AppUserDto : 返回列表
+IdInput ..> AppUserDto : 根据ID查询
+IdsInput ..> AppUserDto : 批量删除
+ResponseData <-- AppUserController : 返回
+
+note right of AppUser
+  数据库实体类
+  存储用户完整信息
+end note
+
+note right of AppUserDto
+  数据传输对象
+  用于前后端数据交互
+  包含格式化字段
+end note
+
+note right of AppUserPagedInput
+  分页查询输入类
+  包含查询条件和分页参数
+end note
+
+note right of PagedResult
+  分页结果类
+  封装分页查询结果
+end note
+
+@enduml

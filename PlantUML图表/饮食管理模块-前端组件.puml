@@ -1,0 +1,229 @@
+@startuml 饮食管理模块-前端组件
+
+' 食物列表组件
+class FoodList {
+    - searchForm: Object
+    - formData: Object
+    - editorShow: Boolean
+    - editModalForm: Ref
+    - PaginationTableId: Ref
+    - columnList: Array
+    - editModalFormRules: Object
+    + setup(): void
+    - SearchClick(): void
+    - ResetClick(): void
+    - ShowEditModal(id: Long): void
+    - CreateOrEditForm(): void
+    - ShowDeleteModal(id: Long): void
+}
+
+' 食物分类列表组件
+class FoodTypeList {
+    - searchForm: Object
+    - formData: Object
+    - editorShow: Boolean
+    - editModalForm: Ref
+    - PaginationTableId: Ref
+    - columnList: Array
+    - editModalFormRules: Object
+    + setup(): void
+    - SearchClick(): void
+    - ResetClick(): void
+    - ShowEditModal(id: Long): void
+    - CreateOrEditForm(): void
+    - ShowDeleteModal(id: Long): void
+}
+
+' 食物单位列表组件
+class FoodUnitList {
+    - searchForm: Object
+    - formData: Object
+    - editorShow: Boolean
+    - editModalForm: Ref
+    - PaginationTableId: Ref
+    - columnList: Array
+    - editModalFormRules: Object
+    + setup(): void
+    - SearchClick(): void
+    - ResetClick(): void
+    - ShowEditModal(id: Long): void
+    - CreateOrEditForm(): void
+    - ShowDeleteModal(id: Long): void
+}
+
+' 食谱列表组件
+class RecipeList {
+    - searchForm: Object
+    - formData: Object
+    - editorShow: Boolean
+    - editModalForm: Ref
+    - PaginationTableId: Ref
+    - columnList: Array
+    - editModalFormRules: Object
+    + setup(): void
+    - SearchClick(): void
+    - ResetClick(): void
+    - ShowEditModal(id: Long): void
+    - CreateOrEditForm(): void
+    - ShowDeleteModal(id: Long): void
+    - AuditRecipe(row: Object): void
+    - AddViewCount(id: Long): void
+}
+
+' 饮食记录列表组件
+class DietRecordList {
+    - searchForm: Object
+    - formData: Object
+    - editorShow: Boolean
+    - editModalForm: Ref
+    - PaginationTableId: Ref
+    - columnList: Array
+    - editModalFormRules: Object
+    + setup(): void
+    - SearchClick(): void
+    - ResetClick(): void
+    - ShowEditModal(id: Long): void
+    - CreateOrEditForm(): void
+    - ShowDeleteModal(id: Long): void
+}
+
+' 分页表格组件
+class PaginationTable {
+    - url: String
+    - column: Array
+    - data: Array
+    - total: Integer
+    - currentPage: Integer
+    - pageSize: Integer
+    + Reload(where: Object): void
+    + GetSelectedRows(): Array
+    + ClearSelection(): void
+}
+
+' 单选下拉组件
+class SigleSelect {
+    - url: String
+    - columnName: String
+    - columnValue: String
+    - columnLabel: String
+    - options: Array
+    + setup(): void
+    - LoadOptions(): void
+}
+
+' 图片上传组件
+class UploadImages {
+    - limit: Integer
+    - fileList: Array
+    + setup(): void
+    - HandleRemove(file: Object): void
+    - HandlePreview(file: Object): void
+}
+
+' 视频上传组件
+class UploadVideo {
+    - url: String
+    - fileList: Array
+    + setup(): void
+    - HandleRemove(file: Object): void
+    - HandlePreview(file: Object): void
+}
+
+' 富文本编辑器组件
+class AIRichText {
+    - modelValue: String
+    - content: String
+    + setup(): void
+    - HandleChange(content: String): void
+}
+
+' API请求函数
+class Post {
+    + {static} (url: String, data: Object): Promise<Object>
+}
+
+' 消息提示
+class ElMessage {
+    + {static} success(message: String): void
+    + {static} error(message: String): void
+    + {static} warning(message: String): void
+}
+
+' 消息框
+class ElMessageBox {
+    + {static} confirm(message: String, title: String, options: Object): Promise<Object>
+}
+
+' 关系
+FoodList --> PaginationTable : 使用
+FoodList --> SigleSelect : 使用
+FoodList --> UploadImages : 使用
+FoodList --> Post : 调用
+FoodList --> ElMessage : 使用
+FoodList --> ElMessageBox : 使用
+
+FoodTypeList --> PaginationTable : 使用
+FoodTypeList --> Post : 调用
+FoodTypeList --> ElMessage : 使用
+FoodTypeList --> ElMessageBox : 使用
+
+FoodUnitList --> PaginationTable : 使用
+FoodUnitList --> SigleSelect : 使用
+FoodUnitList --> Post : 调用
+FoodUnitList --> ElMessage : 使用
+FoodUnitList --> ElMessageBox : 使用
+
+RecipeList --> PaginationTable : 使用
+RecipeList --> SigleSelect : 使用
+RecipeList --> UploadImages : 使用
+RecipeList --> UploadVideo : 使用
+RecipeList --> AIRichText : 使用
+RecipeList --> Post : 调用
+RecipeList --> ElMessage : 使用
+RecipeList --> ElMessageBox : 使用
+
+DietRecordList --> PaginationTable : 使用
+DietRecordList --> SigleSelect : 使用
+DietRecordList --> Post : 调用
+DietRecordList --> ElMessage : 使用
+DietRecordList --> ElMessageBox : 使用
+
+note top of FoodList
+  食物列表页面组件
+  支持食物的查询、
+  新增、编辑、删除
+end note
+
+note top of FoodTypeList
+  食物分类列表页面组件
+  管理食物分类
+end note
+
+note top of FoodUnitList
+  食物单位列表页面组件
+  管理食物计量单位
+end note
+
+note top of RecipeList
+  食谱列表页面组件
+  支持食谱的查询、
+  新增、编辑、删除、审核
+  包含推荐算法
+end note
+
+note top of DietRecordList
+  饮食记录列表页面组件
+  记录用户饮食摄入
+end note
+
+note top of UploadVideo
+  视频上传组件
+  支持视频文件上传
+end note
+
+note top of AIRichText
+  AI富文本编辑器
+  支持富文本内容编辑
+end note
+
+@enduml

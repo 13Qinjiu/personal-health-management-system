@@ -1,0 +1,268 @@
+@startuml 3.4-数据库设计-关系模式
+
+!define RECTANGLE class
+
+skinparam rectangle {
+    BackgroundColor<<用户模块>> LightBlue
+    BackgroundColor<<饮食模块>> LightGreen
+    BackgroundColor<<运动模块>> LightYellow
+    BackgroundColor<<健康模块>> LightCyan
+}
+
+rectangle "用户模块" <<用户模块>> {
+    rectangle "AppUser\n(用户表)" as User {
+        Id : Long [PK]
+        UserName : String
+        Password : String
+        Email : String
+        ImageUrls : String
+        Name : String
+        PhoneNumber : String
+        Birth : LocalDateTime
+        RoleType : Integer
+        Gender : String
+        OpenId : String
+        HasAiAnalysis : Boolean
+        CreateTime : LocalDateTime
+        UpdateTime : LocalDateTime
+    }
+}
+
+rectangle "饮食模块" <<饮食模块>> {
+    rectangle "FoodType\n(食物分类表)" as FoodType {
+        Id : Long [PK]
+        Name : String
+        CreateTime : LocalDateTime
+        UpdateTime : LocalDateTime
+    }
+
+    rectangle "FoodUnit\n(食物单位表)" as FoodUnit {
+        Id : Long [PK]
+        Name : String
+        CreateTime : LocalDateTime
+        UpdateTime : LocalDateTime
+    }
+
+    rectangle "Food\n(食物表)" as Food {
+        Id : Long [PK]
+        Name : String
+        Cover : String
+        FoodTypeId : Integer [FK] -> FoodType.Id
+        Calories : Double
+        Protein : Double
+        Carbohydrates : Double
+        Fat : Double
+        CreateTime : LocalDateTime
+        UpdateTime : LocalDateTime
+    }
+
+    rectangle "Recipe\n(食谱表)" as Recipe {
+        Id : Long [PK]
+        Title : String
+        Cover : String
+        ImageUrls : String
+        Content : String
+        ViewCount : Integer
+        VideoUrl : String
+        AuditUserId : Integer [FK] -> User.Id
+        PublishUserId : Integer [FK] -> User.Id
+        AuditTime : LocalDateTime
+        AuditStatus : Integer
+        AuditReply : String
+        CreateTime : LocalDateTime
+        UpdateTime : LocalDateTime
+    }
+
+    rectangle "DietRecord\n(饮食记录表)" as DietRecord {
+        Id : Long [PK]
+        FoodId : Integer [FK] -> Food.Id
+        UserId : Integer [FK] -> User.Id
+        RecordTime : LocalDateTime
+        Quantity : Double
+        TotalCalories : Double
+        CreateTime : LocalDateTime
+        UpdateTime : LocalDateTime
+    }
+}
+
+rectangle "运动模块" <<运动模块>> {
+    rectangle "SportUnit\n(运动单位表)" as SportUnit {
+        Id : Long [PK]
+        Name : String
+        CreateTime : LocalDateTime
+        UpdateTime : LocalDateTime
+    }
+
+    rectangle "Sport\n(运动表)" as Sport {
+        Id : Long [PK]
+        Name : String
+        Content : String
+        Cover : String
+        CreateTime : LocalDateTime
+        UpdateTime : LocalDateTime
+    }
+
+    rectangle "SportRecord\n(运动记录表)" as SportRecord {
+        Id : Long [PK]
+        SportId : Integer [FK] -> Sport.Id
+        UserId : Integer [FK] -> User.Id
+        RecordTime : LocalDateTime
+        Duration : Integer
+        CaloriesBurned : Double
+        CreateTime : LocalDateTime
+        UpdateTime : LocalDateTime
+    }
+}
+
+rectangle "健康模块" <<健康模块>> {
+    rectangle "HealthIndicatorType\n(健康指标分类表)" as HealthIndicatorType {
+        Id : Long [PK]
+        Name : String
+        BelongUserId : Integer [FK] -> User.Id
+        IsComm : Boolean
+        CreateTime : LocalDateTime
+        UpdateTime : LocalDateTime
+    }
+
+    rectangle "HealthIndicator\n(健康指标表)" as HealthIndicator {
+        Id : Long [PK]
+        Name : String
+        BelongUserId : Integer [FK] -> User.Id
+        Content : String
+        Cover : String
+        IsComm : Boolean
+        Threshold : String
+        HealthIndicatorTypeId : Integer [FK] -> HealthIndicatorType.Id
+        CreateTime : LocalDateTime
+        UpdateTime : LocalDateTime
+    }
+
+    rectangle "HealthIndicatorRecord\n(健康指标记录表)" as HealthIndicatorRecord {
+        Id : Long [PK]
+        HealthIndicatorId : Integer [FK] -> HealthIndicator.Id
+        HealthIndicatorTypeId : Integer [FK] -> HealthIndicatorType.Id
+        RecordUserId : Integer [FK] -> User.Id
+        RecordTime : LocalDateTime
+        RecordValue : Double
+        IsAbnormity : String
+        CreateTime : LocalDateTime
+        UpdateTime : LocalDateTime
+    }
+
+    rectangle "HealthArticleType\n(健康知识分类表)" as HealthArticleType {
+        Id : Long [PK]
+        Name : String
+        CreateTime : LocalDateTime
+        UpdateTime : LocalDateTime
+    }
+
+    rectangle "HealthArticle\n(健康知识表)" as HealthArticle {
+        Id : Long [PK]
+        Title : String
+        HealthArticleTypeId : Integer [FK] -> HealthArticleType.Id
+        Cover : String
+        PublishUserId : Integer [FK] -> User.Id
+        Content : String
+        ViewCount : Integer
+        AuditStatus : Integer
+        AuditTime : LocalDateTime
+        AuditReply : String
+        AuditUserId : Integer [FK] -> User.Id
+        CreateTime : LocalDateTime
+        UpdateTime : LocalDateTime
+    }
+
+    rectangle "HealthNotice\n(健康提醒表)" as HealthNotice {
+        Id : Long [PK]
+        PublishUserId : Integer [FK] -> User.Id
+        Content : String
+        Title : String
+        Num : Integer
+        RemindTime : LocalDateTime
+        RemindType : String
+        IsRemind : Boolean
+        CreateTime : LocalDateTime
+        UpdateTime : LocalDateTime
+    }
+}
+
+' 关系说明
+note top of User
+  AppUser (用户表)
+  主键：Id
+  外键：无
+  说明：存储用户基本信息，支持微信登录
+end note
+
+note top of Food
+  Food (食物表)
+  主键：Id
+  外键：FoodTypeId -> FoodType.Id
+  说明：存储食物营养信息，关联食物分类
+end note
+
+note top of Recipe
+  Recipe (食谱表)
+  主键：Id
+  外键：AuditUserId -> User.Id
+        PublishUserId -> User.Id
+  说明：存储食谱信息，支持审核机制
+end note
+
+note top of DietRecord
+  DietRecord (饮食记录表)
+  主键：Id
+  外键：FoodId -> Food.Id
+        UserId -> User.Id
+  说明：记录用户饮食，计算总热量
+end note
+
+note top of Sport
+  Sport (运动表)
+  主键：Id
+  外键：无
+  说明：存储运动信息，包含运动介绍
+end note
+
+note top of SportRecord
+  SportRecord (运动记录表)
+  主键：Id
+  外键：SportId -> Sport.Id
+        UserId -> User.Id
+  说明：记录用户运动，计算消耗热量
+end note
+
+note top of HealthIndicator
+  HealthIndicator (健康指标表)
+  主键：Id
+  外键：BelongUserId -> User.Id
+        HealthIndicatorTypeId -> HealthIndicatorType.Id
+  说明：存储健康指标，支持阈值设置
+end note
+
+note top of HealthIndicatorRecord
+  HealthIndicatorRecord (健康指标记录表)
+  主键：Id
+  外键：HealthIndicatorId -> HealthIndicator.Id
+        HealthIndicatorTypeId -> HealthIndicatorType.Id
+        RecordUserId -> User.Id
+  说明：记录健康数据，标记异常值
+end note
+
+note top of HealthArticle
+  HealthArticle (健康知识表)
+  主键：Id
+  外键：HealthArticleTypeId -> HealthArticleType.Id
+        PublishUserId -> User.Id
+        AuditUserId -> User.Id
+  说明：存储健康文章，支持审核和推荐
+end note
+
+note top of HealthNotice
+  HealthNotice (健康提醒表)
+  主键：Id
+  外键：PublishUserId -> User.Id
+  说明：存储健康提醒，支持定时提醒
+end note
+
+@enduml

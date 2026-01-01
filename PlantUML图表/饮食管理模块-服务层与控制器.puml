@@ -1,0 +1,265 @@
+@startuml 饮食管理模块-服务层与控制器
+
+' 食物控制器
+class FoodController {
+    - FoodService FoodService
+    - FoodMapper FoodMapper
+    + List(input: FoodPagedInput): PagedResult<FoodDto>
+    + Get(input: FoodPagedInput): FoodDto
+    + CreateOrEdit(input: FoodDto): FoodDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+}
+
+' 食物服务接口
+interface FoodService {
+    + List(input: FoodPagedInput): PagedResult<FoodDto>
+    + Get(input: FoodPagedInput): FoodDto
+    + CreateOrEdit(input: FoodDto): FoodDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+}
+
+' 食物服务实现类
+class FoodServiceImpl {
+    - FoodMapper FoodMapper
+    - FoodTypeMapper FoodTypeMapper
+    + List(input: FoodPagedInput): PagedResult<FoodDto>
+    + Get(input: FoodPagedInput): FoodDto
+    + CreateOrEdit(input: FoodDto): FoodDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+    - CreateOrEdit(input: FoodDto): FoodDto
+}
+
+' 食物类型控制器
+class FoodTypeController {
+    - FoodTypeService FoodTypeService
+    + List(input: FoodTypePagedInput): PagedResult<FoodTypeDto>
+    + Get(input: FoodTypePagedInput): FoodTypeDto
+    + CreateOrEdit(input: FoodTypeDto): FoodTypeDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+}
+
+' 食物类型服务接口
+interface FoodTypeService {
+    + List(input: FoodTypePagedInput): PagedResult<FoodTypeDto>
+    + Get(input: FoodTypePagedInput): FoodTypeDto
+    + CreateOrEdit(input: FoodTypeDto): FoodTypeDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+}
+
+' 食物类型服务实现类
+class FoodTypeServiceImpl {
+    - FoodTypeMapper FoodTypeMapper
+    + List(input: FoodTypePagedInput): PagedResult<FoodTypeDto>
+    + Get(input: FoodTypePagedInput): FoodTypeDto
+    + CreateOrEdit(input: FoodTypeDto): FoodTypeDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+}
+
+' 食物单位控制器
+class FoodUnitController {
+    - FoodUnitService FoodUnitService
+    + List(input: FoodUnitPagedInput): PagedResult<FoodUnitDto>
+    + Get(input: FoodUnitPagedInput): FoodUnitDto
+    + CreateOrEdit(input: FoodUnitDto): FoodUnitDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+}
+
+' 食物单位服务接口
+interface FoodUnitService {
+    + List(input: FoodUnitPagedInput): PagedResult<FoodUnitDto>
+    + Get(input: FoodUnitPagedInput): FoodUnitDto
+    + CreateOrEdit(input: FoodUnitDto): FoodUnitDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+}
+
+' 食物单位服务实现类
+class FoodUnitServiceImpl {
+    - FoodUnitMapper FoodUnitMapper
+    - FoodMapper FoodMapper
+    + List(input: FoodUnitPagedInput): PagedResult<FoodUnitDto>
+    + Get(input: FoodUnitPagedInput): FoodUnitDto
+    + CreateOrEdit(input: FoodUnitDto): FoodUnitDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+}
+
+' 食谱控制器
+class RecipeController {
+    - RecipeService RecipeService
+    - RecipeMapper RecipeMapper
+    + List(input: RecipePagedInput): PagedResult<RecipeDto>
+    + Get(input: RecipePagedInput): RecipeDto
+    + CreateOrEdit(input: RecipeDto): RecipeDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+    + Audit(input: RecipeDto): void
+    + AddViewCount(input: RecipeDto): void
+    + RecommendList(input: RecipePagedInput): List<RecipeDto>
+}
+
+' 食谱服务接口
+interface RecipeService {
+    + List(input: RecipePagedInput): PagedResult<RecipeDto>
+    + Get(input: RecipePagedInput): RecipeDto
+    + CreateOrEdit(input: RecipeDto): RecipeDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+    + Audit(input: RecipeDto): void
+    + AddViewCount(input: RecipeDto): void
+    + RecommendList(input: RecipePagedInput): List<RecipeDto>
+}
+
+' 食谱服务实现类
+class RecipeServiceImpl {
+    - RecipeMapper RecipeMapper
+    - AppUserMapper AppUserMapper
+    - LikeRecordMapper LikeRecordMapper
+    - CollectRecordMapper CollectRecordMapper
+    + List(input: RecipePagedInput): PagedResult<RecipeDto>
+    + Get(input: RecipePagedInput): RecipeDto
+    + CreateOrEdit(input: RecipeDto): RecipeDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+    + Audit(input: RecipeDto): void
+    + AddViewCount(input: RecipeDto): void
+    + RecommendList(input: RecipePagedInput): List<RecipeDto>
+    - CalculateRecommendScore(userId: Integer, recipe: Recipe): Double
+}
+
+' 饮食记录控制器
+class DietRecordController {
+    - DietRecordService DietRecordService
+    + List(input: DietRecordPagedInput): PagedResult<DietRecordDto>
+    + Get(input: DietRecordPagedInput): DietRecordDto
+    + CreateOrEdit(input: DietRecordDto): DietRecordDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+}
+
+' 饮食记录服务接口
+interface DietRecordService {
+    + List(input: DietRecordPagedInput): PagedResult<DietRecordDto>
+    + Get(input: DietRecordPagedInput): DietRecordDto
+    + CreateOrEdit(input: DietRecordDto): DietRecordDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+}
+
+' 饮食记录服务实现类
+class DietRecordServiceImpl {
+    - DietRecordMapper DietRecordMapper
+    - FoodMapper FoodMapper
+    - FoodUnitMapper FoodUnitMapper
+    + List(input: DietRecordPagedInput): PagedResult<DietRecordDto>
+    + Get(input: DietRecordPagedInput): DietRecordDto
+    + CreateOrEdit(input: DietRecordDto): DietRecordDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+}
+
+' Mapper接口
+interface FoodMapper {
+    + insert(entity: Food): int
+    + updateById(entity: Food): int
+    + deleteById(id: Serializable): int
+    + selectById(id: Serializable): Food
+    + selectList(wrapper: Wrapper<Food>): List<Food>
+    + selectPage(page: Page<Food>, wrapper: Wrapper<Food>): Page<Food>
+}
+
+interface FoodTypeMapper {
+    + insert(entity: FoodType): int
+    + updateById(entity: FoodType): int
+    + deleteById(id: Serializable): int
+    + selectById(id: Serializable): FoodType
+    + selectList(wrapper: Wrapper<FoodType>): List<FoodType>
+    + selectPage(page: Page<FoodType>, wrapper: Wrapper<FoodType>): Page<FoodType>
+}
+
+interface FoodUnitMapper {
+    + insert(entity: FoodUnit): int
+    + updateById(entity: FoodUnit): int
+    + deleteById(id: Serializable): int
+    + selectById(id: Serializable): FoodUnit
+    + selectList(wrapper: Wrapper<FoodUnit>): List<FoodUnit>
+    + selectPage(page: Page<FoodUnit>, wrapper: Wrapper<FoodUnit>): Page<FoodUnit>
+}
+
+interface RecipeMapper {
+    + insert(entity: Recipe): int
+    + updateById(entity: Recipe): int
+    + deleteById(id: Serializable): int
+    + selectById(id: Serializable): Recipe
+    + selectList(wrapper: Wrapper<Recipe>): List<Recipe>
+    + selectPage(page: Page<Recipe>, wrapper: Wrapper<Recipe>): Page<Recipe>
+}
+
+interface DietRecordMapper {
+    + insert(entity: DietRecord): int
+    + updateById(entity: DietRecord): int
+    + deleteById(id: Serializable): int
+    + selectById(id: Serializable): DietRecord
+    + selectList(wrapper: Wrapper<DietRecord>): List<DietRecord>
+    + selectPage(page: Page<DietRecord>, wrapper: Wrapper<DietRecord>): Page<DietRecord>
+}
+
+' 关系
+FoodController --> FoodService : 依赖
+FoodService <|.. FoodServiceImpl : 实现
+FoodServiceImpl --> FoodMapper : 依赖
+FoodServiceImpl --> FoodTypeMapper : 依赖
+FoodMapper ..> Food : 操作
+
+FoodTypeController --> FoodTypeService : 依赖
+FoodTypeService <|.. FoodTypeServiceImpl : 实现
+FoodTypeServiceImpl --> FoodTypeMapper : 依赖
+FoodTypeMapper ..> FoodType : 操作
+
+FoodUnitController --> FoodUnitService : 依赖
+FoodUnitService <|.. FoodUnitServiceImpl : 实现
+FoodUnitServiceImpl --> FoodUnitMapper : 依赖
+FoodUnitServiceImpl --> FoodMapper : 依赖
+FoodUnitMapper ..> FoodUnit : 操作
+
+RecipeController --> RecipeService : 依赖
+RecipeService <|.. RecipeServiceImpl : 实现
+RecipeServiceImpl --> RecipeMapper : 依赖
+RecipeServiceImpl --> AppUserMapper : 依赖
+RecipeServiceImpl --> LikeRecordMapper : 依赖
+RecipeServiceImpl --> CollectRecordMapper : 依赖
+RecipeMapper ..> Recipe : 操作
+
+DietRecordController --> DietRecordService : 依赖
+DietRecordService <|.. DietRecordServiceImpl : 实现
+DietRecordServiceImpl --> DietRecordMapper : 依赖
+DietRecordServiceImpl --> FoodMapper : 依赖
+DietRecordServiceImpl --> FoodUnitMapper : 依赖
+DietRecordMapper ..> DietRecord : 操作
+
+note top of FoodController
+  食物管理控制器
+  RESTful API
+  处理食物CRUD操作
+end note
+
+note top of RecipeController
+  食谱管理控制器
+  RESTful API
+  包含审核、推荐算法
+end note
+
+note top of DietRecordController
+  饮食记录控制器
+  RESTful API
+  记录用户饮食摄入
+end note
+
+@enduml

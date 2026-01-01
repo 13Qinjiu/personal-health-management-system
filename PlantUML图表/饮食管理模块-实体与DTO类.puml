@@ -1,0 +1,398 @@
+@startuml 饮食管理模块-实体与DTO类
+
+' 食物实体类
+class Food {
+    - id: Long
+    - name: String
+    - cover: String
+    - foodTypeId: Integer
+    - calories: Double
+    - protein: Double
+    - carbohydrates: Double
+    - fat: Double
+    + getId(): Long
+    + setId(id: Long): void
+    + getName(): String
+    + setName(name: String): void
+    + getCover(): String
+    + setCover(cover: String): void
+    + getFoodTypeId(): Integer
+    + setFoodTypeId(foodTypeId: Integer): void
+    + getCalories(): Double
+    + setCalories(calories: Double): void
+    + getProtein(): Double
+    + setProtein(protein: Double): void
+    + getCarbohydrates(): Double
+    + setCarbohydrates(carbohydrates: Double): void
+    + getFat(): Double
+    + setFat(fat: Double): void
+    + MapToDto(): FoodDto
+}
+
+' 食物DTO类
+class FoodDto {
+    - id: Long
+    - name: String
+    - cover: String
+    - foodTypeId: Integer
+    - foodTypeName: String
+    - calories: Double
+    - protein: Double
+    - carbohydrates: Double
+    - fat: Double
+    + getId(): Long
+    + setId(id: Long): void
+    + getName(): String
+    + setName(name: String): void
+    + getCover(): String
+    + setCover(cover: String): void
+    + getFoodTypeId(): Integer
+    + setFoodTypeId(foodTypeId: Integer): void
+    + getFoodTypeName(): String
+    + setFoodTypeName(foodTypeName: String): void
+    + getCalories(): Double
+    + setCalories(calories: Double): void
+    + getProtein(): Double
+    + setProtein(protein: Double): void
+    + getCarbohydrates(): Double
+    + setCarbohydrates(carbohydrates: Double): void
+    + getFat(): Double
+    + setFat(fat: Double): void
+}
+
+' 食物类型实体类
+class FoodType {
+    - id: Long
+    - name: String
+    - sort: Integer
+    + getId(): Long
+    + setId(id: Long): void
+    + getName(): String
+    + setName(name: String): void
+    + getSort(): Integer
+    + setSort(sort: Integer): void
+    + MapToDto(): FoodTypeDto
+}
+
+' 食物类型DTO类
+class FoodTypeDto {
+    - id: Long
+    - name: String
+    - sort: Integer
+    + getId(): Long
+    + setId(id: Long): void
+    + getName(): String
+    + setName(name: String): void
+    + getSort(): Integer
+    + setSort(sort: Integer): void
+}
+
+' 食物单位实体类
+class FoodUnit {
+    - id: Long
+    - foodId: Integer
+    - unitName: String
+    - unitValue: Integer
+    + getId(): Long
+    + setId(id: Long): void
+    + getFoodId(): Integer
+    + setFoodId(foodId: Integer): void
+    + getUnitName(): String
+    + setUnitName(unitName: String): void
+    + getUnitValue(): Integer
+    + setUnitValue(unitValue: Integer): void
+    + MapToDto(): FoodUnitDto
+}
+
+' 食物单位DTO类
+class FoodUnitDto {
+    - id: Long
+    - foodId: Integer
+    - foodName: String
+    - unitName: String
+    - unitValue: Integer
+    + getId(): Long
+    + setId(id: Long): void
+    + getFoodId(): Integer
+    + setFoodId(foodId: Integer): void
+    + getFoodName(): String
+    + setFoodName(foodName: String): void
+    + getUnitName(): String
+    + setUnitName(unitName: String): void
+    + getUnitValue(): Integer
+    + setUnitValue(unitValue: Integer): void
+}
+
+' 食谱实体类
+class Recipe {
+    - id: Long
+    - title: String
+    - cover: String
+    - imageUrls: String
+    - content: String
+    - viewCount: Integer
+    - videoUrl: String
+    - auditUserId: Integer
+    - publishUserId: Integer
+    - auditTime: LocalDateTime
+    - auditStatus: Integer
+    - auditReply: String
+    + getId(): Long
+    + setId(id: Long): void
+    + getTitle(): String
+    + setTitle(title: String): void
+    + getCover(): String
+    + setCover(cover: String): void
+    + getImageUrls(): String
+    + setImageUrls(imageUrls: String): void
+    + getContent(): String
+    + setContent(content: String): void
+    + getViewCount(): Integer
+    + setViewCount(viewCount: Integer): void
+    + getVideoUrl(): String
+    + setVideoUrl(videoUrl: String): void
+    + getAuditUserId(): Integer
+    + setAuditUserId(auditUserId: Integer): void
+    + getPublishUserId(): Integer
+    + setPublishUserId(publishUserId: Integer): void
+    + getAuditTime(): LocalDateTime
+    + setAuditTime(auditTime: LocalDateTime): void
+    + getAuditStatus(): Integer
+    + setAuditStatus(auditStatus: Integer): void
+    + getAuditReply(): String
+    + setAuditReply(auditReply: String): void
+    + MapToDto(): RecipeDto
+}
+
+' 食谱DTO类
+class RecipeDto {
+    - id: Long
+    - title: String
+    - cover: String
+    - imageUrls: String
+    - content: String
+    - viewCount: Integer
+    - videoUrl: String
+    - auditUserId: Integer
+    - auditUserName: String
+    - publishUserId: Integer
+    - publishUserName: String
+    - auditTime: LocalDateTime
+    - auditStatus: Integer
+    - auditStatusFormat: String
+    - auditReply: String
+    + getId(): Long
+    + setId(id: Long): void
+    + getTitle(): String
+    + setTitle(title: String): void
+    + getCover(): String
+    + setCover(cover: String): void
+    + getImageUrls(): String
+    + setImageUrls(imageUrls: String): void
+    + getContent(): String
+    + setContent(content: String): void
+    + getViewCount(): Integer
+    + setViewCount(viewCount: Integer): void
+    + getVideoUrl(): String
+    + setVideoUrl(videoUrl: String): void
+    + getAuditUserId(): Integer
+    + setAuditUserId(auditUserId: Integer): void
+    + getAuditUserName(): String
+    + setAuditUserName(auditUserName: String): void
+    + getPublishUserId(): Integer
+    + setPublishUserId(publishUserId: Integer): void
+    + getPublishUserName(): String
+    + setPublishUserName(publishUserName: String): void
+    + getAuditTime(): LocalDateTime
+    + setAuditTime(auditTime: LocalDateTime): void
+    + getAuditStatus(): Integer
+    + setAuditStatus(auditStatus: Integer): void
+    + getAuditStatusFormat(): String
+    + setAuditStatusFormat(auditStatusFormat: String): void
+    + getAuditReply(): String
+    + setAuditReply(auditReply: String): void
+}
+
+' 饮食记录实体类
+class DietRecord {
+    - id: Long
+    - foodId: Integer
+    - recordUserId: Integer
+    - foodUnitId: Integer
+    - recordTime: LocalDateTime
+    - recordValue: Integer
+    + getId(): Long
+    + setId(id: Long): void
+    + getFoodId(): Integer
+    + setFoodId(foodId: Integer): void
+    + getRecordUserId(): Integer
+    + setRecordUserId(recordUserId: Integer): void
+    + getFoodUnitId(): Integer
+    + setFoodUnitId(foodUnitId: Integer): void
+    + getRecordTime(): LocalDateTime
+    + setRecordTime(recordTime: LocalDateTime): void
+    + getRecordValue(): Integer
+    + setRecordValue(recordValue: Integer): void
+    + MapToDto(): DietRecordDto
+}
+
+' 饮食记录DTO类
+class DietRecordDto {
+    - id: Long
+    - foodId: Integer
+    - foodName: String
+    - recordUserId: Integer
+    - recordUserName: String
+    - foodUnitId: Integer
+    - foodUnitName: String
+    - recordTime: LocalDateTime
+    - recordValue: Integer
+    + getId(): Long
+    + setId(id: Long): void
+    + getFoodId(): Integer
+    + setFoodId(foodId: Integer): void
+    + getFoodName(): String
+    + setFoodName(foodName: String): void
+    + getRecordUserId(): Integer
+    + setRecordUserId(recordUserId: Integer): void
+    + getRecordUserName(): String
+    + setRecordUserName(recordUserName: String): void
+    + getFoodUnitId(): Integer
+    + setFoodUnitId(foodUnitId: Integer): void
+    + getFoodUnitName(): String
+    + setFoodUnitName(foodUnitName: String): void
+    + getRecordTime(): LocalDateTime
+    + setRecordTime(recordTime: LocalDateTime): void
+    + getRecordValue(): Integer
+    + setRecordValue(recordValue: Integer): void
+}
+
+' 分页查询输入类
+class FoodPagedInput {
+    - id: Integer
+    - name: String
+    - foodTypeId: Integer
+    - pageIndex: Integer
+    - pageSize: Integer
+    - sortField: String
+    - sortOrder: String
+    + getId(): Integer
+    + setId(id: Integer): void
+    + getName(): String
+    + setName(name: String): void
+    + getFoodTypeId(): Integer
+    + setFoodTypeId(foodTypeId: Integer): void
+    + getPageIndex(): Integer
+    + setPageIndex(pageIndex: Integer): void
+    + getPageSize(): Integer
+    + setPageSize(pageSize: Integer): void
+    + getSortField(): String
+    + setSortField(sortField: String): void
+    + getSortOrder(): String
+    + setSortOrder(sortOrder: String): void
+}
+
+class RecipePagedInput {
+    - id: Integer
+    - title: String
+    - auditUserId: Integer
+    - publishUserId: Integer
+    - auditStatus: Integer
+    - auditTimeRange: String
+    - content: String
+    - pageIndex: Integer
+    - pageSize: Integer
+    - sortField: String
+    - sortOrder: String
+    + getId(): Integer
+    + setId(id: Integer): void
+    + getTitle(): String
+    + setTitle(title: String): void
+    + getAuditUserId(): Integer
+    + setAuditUserId(auditUserId: Integer): void
+    + getPublishUserId(): Integer
+    + setPublishUserId(publishUserId: Integer): void
+    + getAuditStatus(): Integer
+    + setAuditStatus(auditStatus: Integer): void
+    + getAuditTimeRange(): String
+    + setAuditTimeRange(auditTimeRange: String): void
+    + getContent(): String
+    + setContent(content: String): void
+    + getPageIndex(): Integer
+    + setPageIndex(pageIndex: Integer): void
+    + getPageSize(): Integer
+    + setPageSize(pageSize: Integer): void
+    + getSortField(): String
+    + setSortField(sortField: String): void
+    + getSortOrder(): String
+    + setSortOrder(sortOrder: String): void
+}
+
+class DietRecordPagedInput {
+    - id: Integer
+    - foodId: Integer
+    - recordUserId: Integer
+    - foodUnitId: Integer
+    - recordTimeRange: String
+    - pageIndex: Integer
+    - pageSize: Integer
+    - sortField: String
+    - sortOrder: String
+    + getId(): Integer
+    + setId(id: Integer): void
+    + getFoodId(): Integer
+    + setFoodId(foodId: Integer): void
+    + getRecordUserId(): Integer
+    + setRecordUserId(recordUserId: Integer): void
+    + getFoodUnitId(): Integer
+    + setFoodUnitId(foodUnitId: Integer): void
+    + getRecordTimeRange(): String
+    + setRecordTimeRange(recordTimeRange: String): void
+    + getPageIndex(): Integer
+    + setPageIndex(pageIndex: Integer): void
+    + getPageSize(): Integer
+    + setPageSize(pageSize: Integer): void
+    + getSortField(): String
+    + setSortField(sortField: String): void
+    + getSortOrder(): String
+    + setSortOrder(sortOrder: String): void
+}
+
+' 关系
+FoodDto ..> Food : 转换映射
+FoodTypeDto ..> FoodType : 转换映射
+FoodUnitDto ..> FoodUnit : 转换映射
+RecipeDto ..> Recipe : 转换映射
+DietRecordDto ..> DietRecord : 转换映射
+FoodPagedInput ..> FoodDto : 查询条件
+RecipePagedInput ..> RecipeDto : 查询条件
+DietRecordPagedInput ..> DietRecordDto : 查询条件
+
+note right of Food
+  食物实体类
+  存储食物基本信息
+  包含营养成分
+end note
+
+note right of Recipe
+  食谱实体类
+  存储食谱详细信息
+  包含审核状态
+end note
+
+note right of DietRecord
+  饮食记录实体类
+  记录用户饮食摄入
+end note
+
+note right of FoodType
+  食物分类实体类
+  管理食物分类
+end note
+
+note right of FoodUnit
+  食物单位实体类
+  管理食物计量单位
+end note
+
+@enduml

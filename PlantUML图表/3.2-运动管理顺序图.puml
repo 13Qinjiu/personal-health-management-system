@@ -1,0 +1,144 @@
+@startuml 3.2-运动管理顺序图
+
+actor "用户" as User
+participant "运动管理页面" as SportPage
+participant "Axios" as Axios
+participant "SportController" as SportController
+participant "SportService" as SportService
+participant "SportMapper" as SportMapper
+participant "MySQL数据库" as MySQL
+
+== 运动查询流程 ==
+
+User -> SportPage : 点击运动管理
+SportPage -> Axios : 发送运动列表请求\nGET /Sport/List
+Axios -> SportController : HTTP请求
+SportController -> SportService : list(input)
+SportService -> SportMapper : selectPage(input)
+SportMapper -> MySQL : SELECT * FROM sport\nWHERE name LIKE ? AND category_id = ?\nLIMIT ?, ?
+MySQL --> SportMapper : 运动数据列表
+SportMapper --> SportService : Page<Sport>对象
+SportService -> SportService : 转换为DTO
+SportService --> SportController : PagedResult<SportDto>
+SportController --> Axios : JSON响应
+Axios --> SportPage : 返回数据
+SportPage -> SportPage : 渲染运动列表
+SportPage --> User : 显示运动列表
+
+== 运动添加流程 ==
+
+User -> SportPage : 点击添加运动
+SportPage -> SportPage : 显示添加对话框
+User -> SportPage : 输入运动信息\n(名称、分类、单位、热量消耗等)
+SportPage -> SportPage : 表单验证
+SportPage -> Axios : 发送添加请求\nPOST /Sport/CreateOrEdit
+Axios -> SportController : HTTP请求
+SportController -> SportService : createOrEdit(input)
+SportService -> SportService : 验证数据
+SportService -> SportMapper : insert(sport)
+SportMapper -> MySQL : INSERT INTO sport VALUES (...)
+MySQL --> SportMapper : 插入成功
+SportMapper --> SportService : 返回ID
+SportService -> SportService : 转换为DTO
+SportService --> SportController : SportDto
+SportController --> Axios : JSON响应
+Axios --> SportPage : 返回数据
+SportPage -> SportPage : 刷新列表
+SportPage -> SportPage : 关闭对话框
+SportPage --> User : 添加成功
+
+== 运动记录添加流程 ==
+
+User -> SportPage : 点击添加运动记录
+SportPage -> SportPage : 显示添加对话框
+User -> SportPage : 选择运动
+SportPage -> Axios : 发送运动列表请求\nGET /Sport/List
+Axios -> SportController : HTTP请求
+SportController -> SportService : list(input)
+SportService -> SportMapper : selectPage(input)
+SportMapper -> MySQL : SELECT * FROM sport
+MySQL --> SportMapper : 运动数据
+SportMapper --> SportService : Page<Sport>
+SportService --> SportController : PagedResult<SportDto>
+SportController --> Axios : JSON响应
+Axios --> SportPage : 返回数据
+SportPage -> SportPage : 显示运动选择器
+User -> SportPage : 选择运动并输入时长
+SportPage -> SportPage : 计算消耗热量
+SportPage -> Axios : 发送添加记录请求\nPOST /SportRecord/CreateOrEdit
+Axios -> SportController : HTTP请求
+SportController -> SportService : createSportRecord(input)
+SportService -> SportService : 计算热量消耗
+SportService -> SportMapper : insertSportRecord(record)
+SportMapper -> MySQL : INSERT INTO sport_record VALUES (...)
+MySQL --> SportMapper : 插入成功
+SportMapper --> SportService : 返回ID
+SportService -> SportService : 转换为DTO
+SportService --> SportController : SportRecordDto
+SportController --> Axios : JSON响应
+Axios --> SportPage : 返回数据
+SportPage -> SportPage : 刷新记录列表
+SportPage -> SportPage : 关闭对话框
+SportPage --> User : 记录添加成功
+
+== 运动统计流程 ==
+
+User -> SportPage : 点击运动统计
+SportPage -> Axios : 发送统计请求\nPOST /SportRecord/Statistics
+Axios -> SportController : HTTP请求
+SportController -> SportService : statistics(input)
+SportService -> SportMapper : selectStatistics(input)
+SportMapper -> MySQL : SELECT date, SUM(calories_burned)\nFROM sport_record\nWHERE user_id = ? AND date BETWEEN ? AND ?\nGROUP BY date
+MySQL --> SportMapper : 统计数据
+SportMapper --> SportService : List<SportRecordGroupDto>
+SportService -> SportService : 计算总热量、平均值
+SportService --> SportController : 统计结果
+SportController --> Axios : JSON响应
+Axios --> SportPage : 返回数据
+SportPage -> SportPage : 渲染统计图表
+SportPage --> User : 显示运动统计
+
+== 运动参考查询流程 ==
+
+User -> SportPage : 点击运动参考
+SportPage -> Axios : 发送参考列表请求\nGET /SportReference/List
+Axios -> SportController : HTTP请求
+SportController -> SportService : referenceList(input)
+SportService -> SportMapper : selectReferencePage(input)
+SportMapper -> MySQL : SELECT * FROM sport_reference\nWHERE sport_id = ?\nLIMIT ?, ?
+MySQL --> SportMapper : 参考数据列表
+SportMapper --> SportService : Page<SportReference>对象
+SportService -> SportService : 转换为DTO
+SportService --> SportController : PagedResult<SportReferenceDto>
+SportController --> Axios : JSON响应
+Axios --> SportPage : 返回数据
+SportPage -> SportPage : 渲染参考列表
+SportPage --> User : 显示运动参考
+
+== 运动单位管理流程 ==
+
+User -> SportPage : 点击运动单位
+SportPage -> Axios : 发送单位列表请求\nGET /SportUnit/List
+Axios -> SportController : HTTP请求
+SportController -> SportService : unitList(input)
+SportService -> SportMapper : selectUnitPage(input)
+SportMapper -> MySQL : SELECT * FROM sport_unit\nLIMIT ?, ?
+MySQL --> SportMapper : 单位数据列表
+SportMapper --> SportService : Page<SportUnit>对象
+SportService -> SportService : 转换为DTO
+SportService --> SportController : PagedResult<SportUnitDto>
+SportController --> Axios : JSON响应
+Axios --> SportPage : 返回数据
+SportPage -> SportPage : 渲染单位列表
+SportPage --> User : 显示运动单位
+
+note over User, MySQL
+  运动管理流程
+  - 运动CRUD操作
+  - 运动记录管理
+  - 运动统计分析
+  - 热量消耗计算
+  - 运动参考和单位管理
+end note
+
+@enduml

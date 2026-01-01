@@ -1,0 +1,100 @@
+@startuml 健康指标分类模块时序图
+
+actor 用户
+participant "HealthIndicatorTypeList.vue" as Frontend
+participant "HealthIndicatorTypeController" as Controller
+participant "HealthIndicatorTypeService" as Service
+participant "HealthIndicatorTypeMapper" as Mapper
+database "数据库" as DB
+
+== 健康指标分类列表查询 ==
+用户 -> Frontend: 访问健康指标分类页面
+Frontend -> Controller: POST /HealthIndicatorType/List\n{HealthIndicatorTypePagedInput}
+activate Controller
+Controller -> Service: List(input)
+activate Service
+Service -> Mapper: selectPage(page, queryWrapper)
+activate Mapper
+Mapper -> DB: SELECT * FROM HealthIndicatorType
+activate DB
+DB --> Mapper: 返回分类列表
+deactivate DB
+Mapper --> Service: IPage<HealthIndicatorType>
+deactivate Mapper
+Service --> Controller: PagedResult<HealthIndicatorTypeDto>
+deactivate Service
+Controller --> Frontend: 返回分页结果
+deactivate Controller
+Frontend -> Frontend: 渲染分类列表表格
+
+== 新增健康指标分类 ==
+用户 -> Frontend: 点击新增按钮
+Frontend -> Frontend: 打开编辑对话框\n填写分类名称、选择所属人、是否公用
+用户 -> Frontend: 点击确定按钮
+Frontend -> Controller: POST /HealthIndicatorType/CreateOrEdit\n{HealthIndicatorTypeDto}
+activate Controller
+Controller -> Service: CreateOrEdit(input)
+activate Service
+Service -> DB: INSERT INTO HealthIndicatorType VALUES (...)
+activate DB
+DB --> Service: 插入成功
+deactivate DB
+Service --> Controller: HealthIndicatorTypeDto
+deactivate Service
+Controller --> Frontend: 返回新增结果
+deactivate Controller
+Frontend -> Frontend: 关闭对话框\n刷新列表
+
+== 修改健康指标分类 ==
+用户 -> Frontend: 点击修改按钮
+Frontend -> Controller: POST /HealthIndicatorType/Get\n{Id: xxx}
+activate Controller
+Controller -> Service: Get(input)
+activate Service
+Service -> Mapper: selectPage()
+activate Mapper
+Mapper -> DB: SELECT * FROM HealthIndicatorType WHERE Id = ?
+activate DB
+DB --> Mapper: 返回分类数据
+deactivate DB
+Mapper --> Service: IPage<HealthIndicatorType>
+deactivate Mapper
+Service --> Controller: HealthIndicatorTypeDto
+deactivate Service
+Controller --> Frontend: 返回分类详情
+deactivate Controller
+Frontend -> Frontend: 打开编辑对话框\n填充formData
+用户 -> Frontend: 修改分类信息
+用户 -> Frontend: 点击确定按钮
+Frontend -> Controller: POST /HealthIndicatorType/CreateOrEdit\n{HealthIndicatorTypeDto}
+activate Controller
+Controller -> Service: CreateOrEdit(input)
+activate Service
+Service -> DB: UPDATE HealthIndicatorType SET ... WHERE Id = ?
+activate DB
+DB --> Service: 更新成功
+deactivate DB
+Service --> Controller: HealthIndicatorTypeDto
+deactivate Service
+Controller --> Frontend: 返回更新结果
+deactivate Controller
+Frontend -> Frontend: 关闭对话框\n刷新列表
+
+== 删除健康指标分类 ==
+用户 -> Frontend: 点击删除按钮
+Frontend -> Frontend: 确认删除
+Frontend -> Controller: POST /HealthIndicatorType/Delete\n{Id: xxx}
+activate Controller
+Controller -> Service: Delete(input)
+activate Service
+Service -> DB: DELETE FROM HealthIndicatorType WHERE Id = ?
+activate DB
+DB --> Service: 删除成功
+deactivate DB
+Service --> Controller: void
+deactivate Service
+Controller --> Frontend: 删除成功
+deactivate Controller
+Frontend -> Frontend: 刷新列表
+
+@enduml

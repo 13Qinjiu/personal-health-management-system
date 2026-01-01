@@ -1,0 +1,199 @@
+@startuml 食谱管理模块时序图
+
+actor 用户
+participant "RecipeList.vue" as Frontend
+participant "RecipeController" as Controller
+participant "RecipeService" as Service
+participant "RecipeMapper" as Mapper
+database "数据库" as DB
+
+== 食谱列表查询 ==
+用户 -> Frontend: 访问食谱管理页面
+Frontend -> Frontend: 初始化搜索表单
+Frontend -> Controller: POST /Recipe/List\n{RecipePagedInput}
+activate Controller
+Controller -> Service: List(input)
+activate Service
+Service -> Service: BuilderQuery(input)
+Service -> Service: 设置排序
+Service -> Mapper: selectPage(page, queryWrapper)
+activate Mapper
+Mapper -> DB: SELECT * FROM Recipe WHERE ...
+activate DB
+DB --> Mapper: 返回食谱列表
+deactivate DB
+Mapper --> Service: IPage<Recipe>
+deactivate Mapper
+Service -> Service: Extension.copyBeanList()
+Service -> Service: DispatchItem(items)
+Service --> Controller: PagedResult<RecipeDto>
+deactivate Service
+Controller --> Frontend: 返回分页结果
+deactivate Controller
+Frontend -> Frontend: 渲染食谱列表表格
+
+== 条件查询 ==
+用户 -> Frontend: 输入标题/选择审核人/发布人/审核状态
+Frontend -> Frontend: 点击查询按钮
+Frontend -> Controller: POST /Recipe/List\n{RecipePagedInput}
+activate Controller
+Controller -> Service: List(input)
+activate Service
+Service -> Mapper: selectPage(page, queryWrapper)
+activate Mapper
+Mapper -> DB: SELECT * FROM Recipe WHERE Title LIKE ? AND AuditStatus = ?
+activate DB
+DB --> Mapper: 返回查询结果
+deactivate DB
+Mapper --> Service: IPage<Recipe>
+deactivate Mapper
+Service --> Controller: PagedResult<RecipeDto>
+deactivate Service
+Controller --> Frontend: 返回查询结果
+deactivate Controller
+Frontend -> Frontend: 更新表格显示
+
+== 新增食谱 ==
+用户 -> Frontend: 点击新增按钮
+Frontend -> Frontend: 打开编辑对话框\n初始化formData
+Frontend -> Frontend: 填写食谱信息\n(标题、封面、详细图、视频、内容)
+用户 -> Frontend: 点击确定按钮
+Frontend -> Frontend: 表单验证
+Frontend -> Controller: POST /Recipe/CreateOrEdit\n{RecipeDto}
+activate Controller
+Controller -> Service: CreateOrEdit(input)
+activate Service
+Service -> Service: input.MapToEntity()
+Service -> Service: saveOrUpdate(Recipe)
+activate Service
+Service -> DB: INSERT INTO Recipe VALUES (...)
+activate DB
+DB --> Service: 插入成功
+deactivate DB
+Service -> Service: Recipe.MapToDto()
+Service --> Controller: RecipeDto
+deactivate Service
+Controller --> Frontend: 返回新增结果
+deactivate Controller
+Frontend -> Frontend: 关闭对话框\n刷新列表
+
+== 修改食谱 ==
+用户 -> Frontend: 点击修改按钮
+Frontend -> Controller: POST /Recipe/Get\n{Id: xxx}
+activate Controller
+Controller -> Service: Get(input)
+activate Service
+Service -> Service: List(input)
+Service -> Mapper: selectPage()
+activate Mapper
+Mapper -> DB: SELECT * FROM Recipe WHERE Id = ?
+activate DB
+DB --> Mapper: 返回食谱数据
+deactivate DB
+Mapper --> Service: IPage<Recipe>
+deactivate Mapper
+Service --> Controller: RecipeDto
+deactivate Service
+Controller --> Frontend: 返回食谱详情
+deactivate Controller
+Frontend -> Frontend: 打开编辑对话框\n填充formData
+用户 -> Frontend: 修改食谱信息
+用户 -> Frontend: 点击确定按钮
+Frontend -> Controller: POST /Recipe/CreateOrEdit\n{RecipeDto}
+activate Controller
+Controller -> Service: CreateOrEdit(input)
+activate Service
+Service -> Service: saveOrUpdate(Recipe)
+activate Service
+Service -> DB: UPDATE Recipe SET ... WHERE Id = ?
+activate DB
+DB --> Service: 更新成功
+deactivate DB
+Service --> Controller: RecipeDto
+deactivate Service
+Controller --> Frontend: 返回更新结果
+deactivate Controller
+Frontend -> Frontend: 关闭对话框\n刷新列表
+
+== 删除食谱 ==
+用户 -> Frontend: 点击删除按钮
+Frontend -> Frontend: 弹出确认对话框
+用户 -> Frontend: 确认删除
+Frontend -> Controller: POST /Recipe/Delete\n{Id: xxx}
+activate Controller
+Controller -> Service: Delete(input)
+activate Service
+Service -> Service: removeById(input.getId())
+activate Service
+Service -> DB: DELETE FROM Recipe WHERE Id = ?
+activate DB
+DB --> Service: 删除成功
+deactivate DB
+Service --> Controller: void
+deactivate Service
+Controller --> Frontend: 删除成功
+deactivate Controller
+Frontend -> Frontend: 刷新列表
+
+== 批量删除食谱 ==
+用户 -> Frontend: 勾选多个食谱
+用户 -> Frontend: 点击批量删除按钮
+Frontend -> Frontend: 弹出确认对话框
+用户 -> Frontend: 确认删除
+Frontend -> Controller: POST /Recipe/BatchDelete\n{Ids: [xxx, xxx, ...]}
+activate Controller
+Controller -> Service: BatchDelete(input)
+activate Service
+Service -> Service: removeBatchByIds(input.getIds())
+activate Service
+Service -> DB: DELETE FROM Recipe WHERE Id IN (...)
+activate DB
+DB --> Service: 批量删除成功
+deactivate DB
+Service --> Controller: void
+deactivate Service
+Controller --> Frontend: 批量删除成功
+deactivate Controller
+Frontend -> Frontend: 刷新列表
+
+== 食谱审核 ==
+用户 -> Frontend: 点击审核按钮\n(AuditStatus == 1 待审核)
+Frontend -> Frontend: 打开审核对话框\n初始化auditFormData
+用户 -> Frontend: 选择审核状态\n(审核通过/审核失败)
+用户 -> Frontend: 输入审核原因
+用户 -> Frontend: 点击确定按钮
+Frontend -> Frontend: 表单验证
+Frontend -> Controller: POST /Recipe/Audit\n{RecipeDto}
+activate Controller
+Controller -> Service: Audit(input)
+activate Service
+Service -> Service: updateById(Recipe)
+activate Service
+Service -> DB: UPDATE Recipe SET AuditStatus = ?, AuditReply = ?, AuditTime = NOW() WHERE Id = ?
+activate DB
+DB --> Service: 审核成功
+deactivate DB
+Service --> Controller: void
+deactivate Service
+Controller --> Frontend: 审核成功
+deactivate Controller
+Frontend -> Frontend: 关闭对话框\n刷新列表
+
+== 增加浏览次数 ==
+用户 -> Frontend: 查看食谱详情
+Frontend -> Controller: POST /Recipe/AddViewCount\n{RecipeDto}
+activate Controller
+Controller -> Service: AddViewCount(input)
+activate Service
+Service -> Service: updateById(Recipe)
+activate Service
+Service -> DB: UPDATE Recipe SET ViewCount = ViewCount + 1 WHERE Id = ?
+activate DB
+DB --> Service: 更新成功
+deactivate DB
+Service --> Controller: void
+deactivate Service
+Controller --> Frontend: 更新成功
+deactivate Controller
+
+@enduml

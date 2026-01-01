@@ -1,0 +1,332 @@
+@startuml 个人健康管理系统-系统架构图
+
+!define RECTANGLE class
+
+skinparam rectangle {
+    BackgroundColor<<前端层>> LightBlue
+    BackgroundColor<<控制器层>> LightGreen
+    BackgroundColor<<服务层>> LightYellow
+    BackgroundColor<<数据访问层>> LightCyan
+    BackgroundColor<<数据库层>> LightPink
+    BackgroundColor<<外部服务>> LightGray
+    BackgroundColor<<用户层>> Orange
+}
+
+rectangle "用户层" <<用户层>> {
+    rectangle "普通用户" as User
+    rectangle "管理员" as Admin
+}
+
+rectangle "前端层" <<前端层>> {
+    rectangle "Vue 3 框架" as Vue3
+    rectangle "ElementUI 组件库" as ElementUI
+    rectangle "Pinia 状态管理" as Pinia
+    rectangle "Axios HTTP客户端" as Axios
+    rectangle "路由管理" as Router
+}
+
+rectangle "控制器层" <<控制器层>> {
+    rectangle "AppUserController" as UserController
+    rectangle "FoodController" as FoodController
+    rectangle "RecipeController" as RecipeController
+    rectangle "SportController" as SportController
+    rectangle "HealthIndicatorController" as HealthController
+    rectangle "HealthArticleController" as ArticleController
+    rectangle "HealthNoticeController" as NoticeController
+}
+
+rectangle "服务层" <<服务层>> {
+    rectangle "AppUserService" as UserService
+    rectangle "FoodService" as FoodService
+    rectangle "RecipeService" as RecipeService
+    rectangle "SportService" as SportService
+    rectangle "HealthIndicatorService" as HealthService
+    rectangle "HealthArticleService" as ArticleService
+    rectangle "HealthNoticeService" as NoticeService
+}
+
+rectangle "数据访问层" <<数据访问层>> {
+    rectangle "AppUserMapper" as UserMapper
+    rectangle "FoodMapper" as FoodMapper
+    rectangle "RecipeMapper" as RecipeMapper
+    rectangle "SportMapper" as SportMapper
+    rectangle "HealthIndicatorMapper" as HealthMapper
+    rectangle "HealthArticleMapper" as ArticleMapper
+    rectangle "HealthNoticeMapper" as NoticeMapper
+}
+
+rectangle "数据库层" <<数据库层>> {
+    rectangle "MySQL 数据库" as MySQL
+}
+
+rectangle "外部服务" <<外部服务>> {
+    rectangle "微信API" as WeChatAPI
+    rectangle "短信服务" as SMS
+}
+
+' 用户与前端层的交互
+User -down-> Vue3 : HTTP请求
+Admin -down-> Vue3 : HTTP请求
+
+' 前端层内部关系
+Vue3 -right-> ElementUI : 使用组件
+Vue3 -right-> Pinia : 状态管理
+Vue3 -right-> Axios : 发送请求
+Vue3 -right-> Router : 路由导航
+
+' 前端层与控制器层的交互
+Axios -down-> UserController : RESTful API
+Axios -down-> FoodController : RESTful API
+Axios -down-> RecipeController : RESTful API
+Axios -down-> SportController : RESTful API
+Axios -down-> HealthController : RESTful API
+Axios -down-> ArticleController : RESTful API
+Axios -down-> NoticeController : RESTful API
+
+' 控制器层与服务层的交互
+UserController -down-> UserService : 调用服务方法
+FoodController -down-> FoodService : 调用服务方法
+RecipeController -down-> RecipeService : 调用服务方法
+SportController -down-> SportService : 调用服务方法
+HealthController -down-> HealthService : 调用服务方法
+ArticleController -down-> ArticleService : 调用服务方法
+NoticeController -down-> NoticeService : 调用服务方法
+
+' 服务层与数据访问层的交互
+UserService -down-> UserMapper : 数据库操作
+FoodService -down-> FoodMapper : 数据库操作
+RecipeService -down-> RecipeMapper : 数据库操作
+SportService -down-> SportMapper : 数据库操作
+HealthService -down-> HealthMapper : 数据库操作
+ArticleService -down-> ArticleMapper : 数据库操作
+NoticeService -down-> NoticeMapper : 数据库操作
+
+' 数据访问层与数据库层的交互
+UserMapper -down-> MySQL : SQL查询
+FoodMapper -down-> MySQL : SQL查询
+RecipeMapper -down-> MySQL : SQL查询
+SportMapper -down-> MySQL : SQL查询
+HealthMapper -down-> MySQL : SQL查询
+ArticleMapper -down-> MySQL : SQL查询
+NoticeMapper -down-> MySQL : SQL查询
+
+' 服务层与外部服务的交互
+UserService -right-> WeChatAPI : 微信登录
+UserService -right-> SMS : 短信验证码
+
+note top of User
+  普通用户
+  - 登录注册
+  - 饮食管理
+  - 运动管理
+  - 健康管理
+end note
+
+note top of Admin
+  管理员
+  - 用户管理
+  - 数据审核
+  - 系统维护
+end note
+
+note right of Vue3
+  前端技术栈
+  - Vue 3 Composition API
+  - 响应式数据绑定
+  - 组件化开发
+end note
+
+note right of ElementUI
+  UI组件库
+  - 表格组件
+  - 表单组件
+  - 对话框组件
+  - 上传组件
+end note
+
+note right of Pinia
+  状态管理
+  - 用户状态
+  - 全局数据
+  - 持久化存储
+end note
+
+note right of Axios
+  HTTP客户端
+  - 请求拦截
+  - 响应拦截
+  - 错误处理
+end note
+
+note left of UserController
+  用户控制器
+  - 登录注册
+  - 用户信息管理
+  - 权限验证
+end note
+
+note left of FoodController
+  食物控制器
+  - 食物CRUD
+  - 食物分类管理
+  - 食物单位管理
+end note
+
+note left of RecipeController
+  食谱控制器
+  - 食谱CRUD
+  - 食谱推荐
+  - 食谱审核
+end note
+
+note left of SportController
+  运动控制器
+  - 运动CRUD
+  - 运动记录管理
+  - 运动统计
+end note
+
+note left of HealthController
+  健康控制器
+  - 健康指标管理
+  - 健康记录管理
+  - 健康统计
+end note
+
+note left of ArticleController
+  健康知识控制器
+  - 文章CRUD
+  - 文章审核
+  - 文章推荐
+end note
+
+note left of NoticeController
+  健康提醒控制器
+  - 提醒CRUD
+  - 定时提醒
+end note
+
+note left of UserService
+  用户服务
+  - 业务逻辑处理
+  - 密码加密
+  - JWT令牌生成
+end note
+
+note left of FoodService
+  食物服务
+  - 营养计算
+  - 食物推荐
+  - 数据转换
+end note
+
+note left of RecipeService
+  食谱服务
+  - 食谱推荐算法
+  - 营养分析
+  - 审核流程
+end note
+
+note left of SportService
+  运动服务
+  - 运动统计
+  - 热量计算
+  - 运动建议
+end note
+
+note left of HealthService
+  健康服务
+  - 健康指标分析
+  - 异常检测
+  - 健康建议
+end note
+
+note left of ArticleService
+  健康知识服务
+  - 内容推荐算法
+  - 浏览量统计
+  - 审核流程
+end note
+
+note left of NoticeService
+  健康提醒服务
+  - 定时任务
+  - 提醒推送
+  - 提醒记录
+end note
+
+note left of UserMapper
+  用户Mapper
+  - MyBatis-Plus
+  - LambdaQueryWrapper
+  - 分页查询
+end note
+
+note left of FoodMapper
+  食物Mapper
+  - MyBatis-Plus
+  - 关联查询
+  - 批量操作
+end note
+
+note left of RecipeMapper
+  食谱Mapper
+  - MyBatis-Plus
+  - 复杂查询
+  - 统计查询
+end note
+
+note left of SportMapper
+  运动Mapper
+  - MyBatis-Plus
+  - 时间范围查询
+  - 统计分析
+end note
+
+note left of HealthMapper
+  健康Mapper
+  - MyBatis-Plus
+  - 阈值判断
+  - 异常标记
+end note
+
+note left of ArticleMapper
+  文章Mapper
+  - MyBatis-Plus
+  - 内容检索
+  - 排序查询
+end note
+
+note left of NoticeMapper
+  提醒Mapper
+  - MyBatis-Plus
+  - 时间查询
+  - 状态更新
+end note
+
+note bottom of MySQL
+  MySQL数据库
+  - 用户表
+  - 食物表
+  - 食谱表
+  - 运动表
+  - 健康表
+  - 文章表
+  - 提醒表
+end note
+
+note right of WeChatAPI
+  微信API
+  - 微信登录
+  - 用户授权
+  - 获取用户信息
+end note
+
+note right of SMS
+  短信服务
+  - 发送验证码
+  - 验证码验证
+  - Caffeine缓存
+end note
+
+@enduml

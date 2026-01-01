@@ -1,0 +1,93 @@
+@startuml 登录注册模块-完整架构
+
+package "前端层" {
+    [Login.vue] as Login
+    [Register.vue] as Register
+    [ImageCode.vue] as ImageCode
+    [useCommonStore] as Store
+}
+
+package "控制层" {
+    [AppUserController] as Controller
+}
+
+package "服务层" {
+    [AppUserService] as ServiceInterface
+    [AppUserServiceImpl] as ServiceImpl
+}
+
+package "数据访问层" {
+    [AppUserMapper] as Mapper
+}
+
+package "实体层" {
+    [AppUser] as Entity
+    [AppUserDto] as Dto
+}
+
+package "工具层" {
+    [JWTUtils] as JWT
+    [Extension] as Ext
+    [WeiXinUtils] as WX
+    [CacheManager] as Cache
+    [SysConst] as Const
+}
+
+package "外部服务" {
+    [数据库] as DB
+    [微信API] as WeChatAPI
+}
+
+' 前端到控制器
+Login --> Controller : HTTP POST /User/SignIn
+Register --> Controller : HTTP POST /User/Register
+Store --> Controller : HTTP请求
+
+' 控制器到服务层
+Controller --> ServiceInterface : 调用服务方法
+ServiceInterface <|.. ServiceImpl : 实现
+
+' 服务层到数据访问层
+ServiceImpl --> Mapper : 数据库操作
+ServiceImpl --> Dto : 使用DTO
+ServiceImpl --> Entity : 转换为实体
+
+' 服务层到工具层
+ServiceImpl --> JWT : 生成/验证Token
+ServiceImpl --> Ext : MD5加密、验证
+ServiceImpl --> WX : 微信登录
+ServiceImpl --> Cache : 缓存验证码
+ServiceImpl --> Const : 使用常量
+
+' 数据访问层到数据库
+Mapper ..> DB : SQL操作
+
+' 微信工具到微信API
+WX ..> WeChatAPI : 获取openId
+
+note left of Login
+  前端登录页面
+  ElementUI组件
+end note
+
+note right of Controller
+  RESTful API
+  Spring Boot
+end note
+
+note right of ServiceImpl
+  业务逻辑实现
+  Spring Service
+end note
+
+note right of Mapper
+  MyBatis-Plus
+  ORM框架
+end note
+
+note bottom of DB
+  MySQL数据库
+  存储用户数据
+end note
+
+@enduml

@@ -1,0 +1,232 @@
+@startuml 健康管理模块-前端组件
+
+' 健康指标分类列表组件
+class HealthIndicatorTypeList {
+    - searchForm: Object
+    - formData: Object
+    - editorShow: Boolean
+    - editModalForm: Ref
+    - PaginationTableId: Ref
+    - columnList: Array
+    - editModalFormRules: Object
+    + setup(): void
+    - SearchClick(): void
+    - ResetClick(): void
+    - ShowEditModal(id: Long): void
+    - CreateOrEditForm(): void
+    - ShowDeleteModal(id: Long): void
+    - BatchDelete(): void
+}
+
+' 健康指标列表组件
+class HealthIndicatorList {
+    - searchForm: Object
+    - formData: Object
+    - editorShow: Boolean
+    - editModalForm: Ref
+    - PaginationTableId: Ref
+    - columnList: Array
+    - editModalFormRules: Object
+    + setup(): void
+    - SearchClick(): void
+    - ResetClick(): void
+    - ShowEditModal(id: Long): void
+    - CreateOrEditForm(): void
+    - ShowDeleteModal(id: Long): void
+    - BatchDelete(): void
+}
+
+' 健康指标记录列表组件
+class HealthIndicatorRecordList {
+    - searchForm: Object
+    - formData: Object
+    - editorShow: Boolean
+    - editModalForm: Ref
+    - PaginationTableId: Ref
+    - columnList: Array
+    - editModalFormRules: Object
+    + setup(): void
+    - SearchClick(): void
+    - ResetClick(): void
+    - ShowEditModal(id: Long): void
+    - CreateOrEditForm(): void
+    - ShowDeleteModal(id: Long): void
+    - BatchDelete(): void
+}
+
+' 健康知识列表组件
+class HealthArticleList {
+    - searchForm: Object
+    - formData: Object
+    - auditFormData: Object
+    - editorShow: Boolean
+    - auditDialogShow: Boolean
+    - editModalForm: Ref
+    - auditForm: Ref
+    - PaginationTableId: Ref
+    - columnList: Array
+    - editModalFormRules: Object
+    - auditFormRules: Object
+    + setup(): void
+    - SearchClick(): void
+    - ResetClick(): void
+    - ShowEditModal(id: Long): void
+    - CreateOrEditForm(): void
+    - ShowDeleteModal(id: Long): void
+    - BatchDelete(): void
+    - ShowAuditModal(id: Long): void
+    - AuditForm(): void
+}
+
+' 健康提醒列表组件
+class HealthNoticeList {
+    - searchForm: Object
+    - formData: Object
+    - editorShow: Boolean
+    - editModalForm: Ref
+    - PaginationTableId: Ref
+    - columnList: Array
+    - editModalFormRules: Object
+    + setup(): void
+    - SearchClick(): void
+    - ResetClick(): void
+    - ShowEditModal(id: Long): void
+    - CreateOrEditForm(): void
+    - ShowDeleteModal(id: Long): void
+    - BatchDelete(): void
+}
+
+' 健康知识分类列表组件
+class HealthArticleTypeList {
+    - searchForm: Object
+    - formData: Object
+    - editorShow: Boolean
+    - editModalForm: Ref
+    - PaginationTableId: Ref
+    - columnList: Array
+    - editModalFormRules: Object
+    + setup(): void
+    - SearchClick(): void
+    - ResetClick(): void
+    - ShowEditModal(id: Long): void
+    - CreateOrEditForm(): void
+    - ShowDeleteModal(id: Long): void
+    - BatchDelete(): void
+}
+
+' 分页表格组件
+class PaginationTable {
+    - url: String
+    - column: Array
+    - data: Array
+    - total: Integer
+    - currentPage: Integer
+    - pageSize: Integer
+    + Reload(where: Object): void
+    + GetSelectedRows(): Array
+    + ClearSelection(): void
+}
+
+' 单选组件
+class SigleSelect {
+    - url: String
+    - columnName: String
+    - columnValue: String
+    - where: Object
+    + LoadOptions(): void
+}
+
+' 上传图片组件
+class UploadImages {
+    - limit: Integer
+    - value: String
+    + HandleUpload(): void
+}
+
+' 富文本编辑器组件
+class AIRichText {
+    - value: String
+    + HandleContentChange(): void
+}
+
+' 关系
+HealthIndicatorTypeList --> PaginationTable : 使用
+HealthIndicatorTypeList --> SigleSelect : 使用
+HealthIndicatorTypeList --> Post : 调用
+HealthIndicatorTypeList --> ElMessage : 使用
+HealthIndicatorTypeList --> ElMessageBox : 使用
+
+HealthIndicatorList --> PaginationTable : 使用
+HealthIndicatorList --> SigleSelect : 使用
+HealthIndicatorList --> UploadImages : 使用
+HealthIndicatorList --> Post : 调用
+HealthIndicatorList --> ElMessage : 使用
+HealthIndicatorList --> ElMessageBox : 使用
+
+HealthIndicatorRecordList --> PaginationTable : 使用
+HealthIndicatorRecordList --> SigleSelect : 使用
+HealthIndicatorRecordList --> Post : 调用
+HealthIndicatorRecordList --> ElMessage : 使用
+HealthIndicatorRecordList --> ElMessageBox : 使用
+
+HealthArticleList --> PaginationTable : 使用
+HealthArticleList --> SigleSelect : 使用
+HealthArticleList --> UploadImages : 使用
+HealthArticleList --> AIRichText : 使用
+HealthArticleList --> Post : 调用
+HealthArticleList --> ElMessage : 使用
+HealthArticleList --> ElMessageBox : 使用
+
+HealthNoticeList --> PaginationTable : 使用
+HealthNoticeList --> SigleSelect : 使用
+HealthNoticeList --> Post : 调用
+HealthNoticeList --> ElMessage : 使用
+HealthNoticeList --> ElMessageBox : 使用
+
+HealthArticleTypeList --> PaginationTable : 使用
+HealthArticleTypeList --> Post : 调用
+HealthArticleTypeList --> ElMessage : 使用
+HealthArticleTypeList --> ElMessageBox : 使用
+
+note top of HealthIndicatorTypeList
+  健康指标分类列表页面组件
+  支持分类的查询、
+  新增、编辑、删除
+  支持公用和私有分类
+end note
+
+note top of HealthIndicatorList
+  健康指标列表页面组件
+  支持指标的查询、
+  新增、编辑、删除
+  支持阈值设置
+end note
+
+note top of HealthIndicatorRecordList
+  健康指标记录列表页面组件
+  支持记录的查询、
+  新增、编辑、删除
+  支持异常标记
+end note
+
+note top of HealthArticleList
+  健康知识列表页面组件
+  支持文章的查询、
+  新增、编辑、删除
+  支持审核功能
+end note
+
+note top of HealthNoticeList
+  健康提醒列表页面组件
+  支持提醒的查询、
+  新增、编辑、删除
+  支持定时提醒
+end note
+
+note top of HealthArticleTypeList
+  健康知识分类列表页面组件
+  支持分类的查询、
+  新增、编辑、删除
+end note
+
+@enduml

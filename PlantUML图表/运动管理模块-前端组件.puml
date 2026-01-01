@@ -1,0 +1,124 @@
+@startuml 运动管理模块-前端组件
+
+' 运动参考列表组件
+class SportList {
+    - searchForm: Object
+    - formData: Object
+    - editorShow: Boolean
+    - editModalForm: Ref
+    - PaginationTableId: Ref
+    - columnList: Array
+    - editModalFormRules: Object
+    + setup(): void
+    - SearchClick(): void
+    - ResetClick(): void
+    - ShowEditModal(id: Long): void
+    - CreateOrEditForm(): void
+    - ShowDeleteModal(id: Long): void
+    - BatchDelete(): void
+}
+
+' 运动单位列表组件
+class SportUnitList {
+    - searchForm: Object
+    - formData: Object
+    - editorShow: Boolean
+    - editModalForm: Ref
+    - PaginationTableId: Ref
+    - columnList: Array
+    - editModalFormRules: Object
+    + setup(): void
+    - SearchClick(): void
+    - ResetClick(): void
+    - ShowEditModal(id: Long): void
+    - CreateOrEditForm(): void
+    - ShowDeleteModal(id: Long): void
+    - BatchDelete(): void
+}
+
+' 运动记录列表组件
+class SportRecordList {
+    - searchForm: Object
+    - formData: Object
+    - editorShow: Boolean
+    - editModalForm: Ref
+    - PaginationTableId: Ref
+    - columnList: Array
+    - editModalFormRules: Object
+    + setup(): void
+    - SearchClick(): void
+    - ResetClick(): void
+    - ShowEditModal(id: Long): void
+    - CreateOrEditForm(): void
+    - ShowDeleteModal(id: Long): void
+    - BatchDelete(): void
+}
+
+' 分页表格组件
+class PaginationTable {
+    - url: String
+    - column: Array
+    - data: Array
+    - total: Integer
+    - currentPage: Integer
+    - pageSize: Integer
+    + Reload(where: Object): void
+    + GetSelectedRows(): Array
+    + ClearSelection(): void
+}
+
+' 单选下拉组件
+class SigleSelect {
+    - url: String
+    - columnName: String
+    - columnValue: String
+    - modelValue: Object
+    + setup(): void
+}
+
+' 图片上传组件
+class UploadImages {
+    - limit: Integer
+    - modelValue: String
+    + setup(): void
+}
+
+' 关系
+SportList --> PaginationTable : 使用
+SportList --> SigleSelect : 使用
+SportList --> UploadImages : 使用
+SportList --> Post : 调用
+SportList --> ElMessage : 使用
+SportList --> ElMessageBox : 使用
+
+SportUnitList --> PaginationTable : 使用
+SportUnitList --> SigleSelect : 使用
+SportUnitList --> Post : 调用
+SportUnitList --> ElMessage : 使用
+SportUnitList --> ElMessageBox : 使用
+
+SportRecordList --> PaginationTable : 使用
+SportRecordList --> SigleSelect : 使用
+SportRecordList --> Post : 调用
+SportRecordList --> ElMessage : 使用
+SportRecordList --> ElMessageBox : 使用
+
+note top of SportList
+  运动参考列表页面组件
+  支持运动参考的查询、
+  新增、编辑、删除
+end note
+
+note top of SportUnitList
+  运动单位列表页面组件
+  支持运动单位的查询、
+  新增、编辑、删除
+end note
+
+note top of SportRecordList
+  运动记录列表页面组件
+  支持运动记录的查询、
+  新增、编辑、删除
+end note
+
+@enduml

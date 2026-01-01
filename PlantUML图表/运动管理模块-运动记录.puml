@@ -1,0 +1,121 @@
+@startuml 运动记录模块时序图
+
+actor 用户
+participant "SportRecordList.vue" as Frontend
+participant "SportRecordController" as Controller
+participant "SportRecordService" as Service
+participant "SportRecordMapper" as Mapper
+database "数据库" as DB
+
+== 运动记录列表查询 ==
+用户 -> Frontend: 访问运动记录页面
+Frontend -> Controller: POST /SportRecord/List\n{SportRecordPagedInput}
+activate Controller
+Controller -> Service: List(input)
+activate Service
+Service -> Mapper: selectPage(page, queryWrapper)
+activate Mapper
+Mapper -> DB: SELECT * FROM SportRecord
+activate DB
+DB --> Mapper: 返回记录列表
+deactivate DB
+Mapper --> Service: IPage<SportRecord>
+deactivate Mapper
+Service --> Controller: PagedResult<SportRecordDto>
+deactivate Service
+Controller --> Frontend: 返回分页结果
+deactivate Controller
+Frontend -> Frontend: 渲染记录列表表格
+
+== 新增运动记录 ==
+用户 -> Frontend: 点击新增按钮
+Frontend -> Frontend: 打开编辑对话框\n选择运动、运动单位、记录人\n填写记录值、记录时间
+用户 -> Frontend: 点击确定按钮
+Frontend -> Controller: POST /SportRecord/CreateOrEdit\n{SportRecordDto}
+activate Controller
+Controller -> Service: CreateOrEdit(input)
+activate Service
+Service -> DB: INSERT INTO SportRecord VALUES (...)
+activate DB
+DB --> Service: 插入成功
+deactivate DB
+Service --> Controller: SportRecordDto
+deactivate Service
+Controller --> Frontend: 返回新增结果
+deactivate Controller
+Frontend -> Frontend: 关闭对话框\n刷新列表
+
+== 修改运动记录 ==
+用户 -> Frontend: 点击修改按钮
+Frontend -> Controller: POST /SportRecord/Get\n{Id: xxx}
+activate Controller
+Controller -> Service: Get(input)
+activate Service
+Service -> Mapper: selectPage()
+activate Mapper
+Mapper -> DB: SELECT * FROM SportRecord WHERE Id = ?
+activate DB
+DB --> Mapper: 返回记录数据
+deactivate DB
+Mapper --> Service: IPage<SportRecord>
+deactivate Mapper
+Service --> Controller: SportRecordDto
+deactivate Service
+Controller --> Frontend: 返回记录详情
+deactivate Controller
+Frontend -> Frontend: 打开编辑对话框\n填充formData
+用户 -> Frontend: 修改记录信息
+用户 -> Frontend: 点击确定按钮
+Frontend -> Controller: POST /SportRecord/CreateOrEdit\n{SportRecordDto}
+activate Controller
+Controller -> Service: CreateOrEdit(input)
+activate Service
+Service -> DB: UPDATE SportRecord SET ... WHERE Id = ?
+activate DB
+DB --> Service: 更新成功
+deactivate DB
+Service --> Controller: SportRecordDto
+deactivate Service
+Controller --> Frontend: 返回更新结果
+deactivate Controller
+Frontend -> Frontend: 关闭对话框\n刷新列表
+
+== 删除运动记录 ==
+用户 -> Frontend: 点击删除按钮
+Frontend -> Frontend: 确认删除
+Frontend -> Controller: POST /SportRecord/Delete\n{Id: xxx}
+activate Controller
+Controller -> Service: Delete(input)
+activate Service
+Service -> DB: DELETE FROM SportRecord WHERE Id = ?
+activate DB
+DB --> Service: 删除成功
+deactivate DB
+Service --> Controller: void
+deactivate Service
+Controller --> Frontend: 删除成功
+deactivate Controller
+Frontend -> Frontend: 刷新列表
+
+== 用户运动统计 ==
+用户 -> Frontend: 查看运动统计
+Frontend -> Controller: POST /SportRecord/SportRecordSummary\n{SportRecordPagedInput}
+activate Controller
+Controller -> Service: SportRecordSummary(input)
+activate Service
+Service -> Mapper: selectList(queryWrapper)
+activate Mapper
+Mapper -> DB: SELECT * FROM SportRecord WHERE ...
+activate DB
+DB --> Mapper: 返回记录数据
+deactivate DB
+Mapper --> Service: List<SportRecord>
+deactivate Mapper
+Service -> Service: 计算统计数据\n(总运动次数、总消耗热量等)
+Service --> Controller: SportRecordSummaryDto
+deactivate Service
+Controller --> Frontend: 返回统计结果
+deactivate Controller
+Frontend -> Frontend: 显示统计信息
+
+@enduml

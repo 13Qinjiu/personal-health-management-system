@@ -1,0 +1,114 @@
+@startuml 登录注册模块-前端组件
+
+' 登录组件
+class Login {
+    - formData: Object
+    - rules: Object
+    - loginForm: Ref
+    - validCodeRef: Ref
+    + setup(): void
+    - loginBtn(): void
+    - validateForm(): Boolean
+}
+
+' 注册组件
+class Register {
+    - formData: Object
+    - rules: Object
+    - registerForm: Ref
+    - validCodeRef: Ref
+    + setup(): void
+    - registerBtn(): void
+    - validateForm(): Boolean
+}
+
+' 验证码组件
+class ImageCode {
+    - canvas: Ref
+    - code: String
+    + setup(): void
+    - refreshCode(): void
+    - drawCode(): void
+    - randomColor(): String
+    - randomNum(): int
+}
+
+' Pinia Store
+class useCommonStore {
+    - state: Object
+    - token: String
+    - userInfo: Object
+    + Login(data: Object): Promise<Object>
+    + Register(data: Object): Promise<Object>
+    + ForgetPassword(data: Object): Promise<Object>
+    + ChangePassword(data: Object): Promise<Object>
+    + SetToken(token: String): void
+    + GetToken(): String
+    + SetUserInfo(userInfo: Object): void
+    + GetUserInfo(): Object
+    + Logout(): void
+}
+
+' API请求函数
+class Post {
+    + {static} (url: String, data: Object): Promise<Object>
+}
+
+' 路由
+class Router {
+    + push(route: Object): void
+    + replace(route: Object): void
+}
+
+' 消息提示
+class ElMessage {
+    + {static} success(message: String): void
+    + {static} error(message: String): void
+    + {static} warning(message: String): void
+}
+
+' 关系
+Login --> useCommonStore : 调用
+Login --> ImageCode : 使用
+Login --> ElMessage : 使用
+Login --> Router : 使用
+Register --> Post : 调用
+Register --> ImageCode : 使用
+Register --> ElMessage : 使用
+Register --> Router : 使用
+useCommonStore --> Post : 调用
+
+note top of Login
+  登录页面组件
+  包含账号、密码、
+  验证码输入
+  处理登录逻辑
+end note
+
+note top of Register
+  注册页面组件
+  包含账号、密码、
+  邮箱、手机号、
+  姓名等输入
+  处理注册逻辑
+end note
+
+note top of ImageCode
+  图形验证码组件
+  生成随机验证码
+  支持刷新
+end note
+
+note top of useCommonStore
+  Pinia状态管理
+  管理用户登录状态
+  Token和用户信息
+end note
+
+note top of Post
+  API请求封装
+  发送POST请求
+  统一处理响应
+end note
+
+@enduml

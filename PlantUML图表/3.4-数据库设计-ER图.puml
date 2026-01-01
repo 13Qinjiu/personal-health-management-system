@@ -1,0 +1,280 @@
+@startuml 3.4-数据库设计-ER图
+
+entity "AppUser\n(用户表)" as User {
+  *Id : Long <<PK>>
+  --
+  *UserName : String
+  *Password : String
+  Email : String
+  ImageUrls : String
+  Name : String
+  PhoneNumber : String
+  Birth : LocalDateTime
+  RoleType : Integer
+  Gender : String
+  OpenId : String
+  HasAiAnalysis : Boolean
+  CreateTime : LocalDateTime
+  UpdateTime : LocalDateTime
+}
+
+entity "Food\n(食物表)" as Food {
+  *Id : Long <<PK>>
+  --
+  *Name : String
+  Cover : String
+  *FoodTypeId : Integer <<FK>>
+  Calories : Double
+  Protein : Double
+  Carbohydrates : Double
+  Fat : Double
+  CreateTime : LocalDateTime
+  UpdateTime : LocalDateTime
+}
+
+entity "FoodType\n(食物分类表)" as FoodType {
+  *Id : Long <<PK>>
+  --
+  *Name : String
+  CreateTime : LocalDateTime
+  UpdateTime : LocalDateTime
+}
+
+entity "FoodUnit\n(食物单位表)" as FoodUnit {
+  *Id : Long <<PK>>
+  --
+  *Name : String
+  CreateTime : LocalDateTime
+  UpdateTime : LocalDateTime
+}
+
+entity "Recipe\n(食谱表)" as Recipe {
+  *Id : Long <<PK>>
+  --
+  *Title : String
+  Cover : String
+  ImageUrls : String
+  Content : String
+  ViewCount : Integer
+  VideoUrl : String
+  AuditUserId : Integer <<FK>>
+  PublishUserId : Integer <<FK>>
+  AuditTime : LocalDateTime
+  AuditStatus : Integer
+  AuditReply : String
+  CreateTime : LocalDateTime
+  UpdateTime : LocalDateTime
+}
+
+entity "DietRecord\n(饮食记录表)" as DietRecord {
+  *Id : Long <<PK>>
+  --
+  *FoodId : Integer <<FK>>
+  *UserId : Integer <<FK>>
+  RecordTime : LocalDateTime
+  Quantity : Double
+  TotalCalories : Double
+  CreateTime : LocalDateTime
+  UpdateTime : LocalDateTime
+}
+
+entity "Sport\n(运动表)" as Sport {
+  *Id : Long <<PK>>
+  --
+  *Name : String
+  Content : String
+  Cover : String
+  CreateTime : LocalDateTime
+  UpdateTime : LocalDateTime
+}
+
+entity "SportUnit\n(运动单位表)" as SportUnit {
+  *Id : Long <<PK>>
+  --
+  *Name : String
+  CreateTime : LocalDateTime
+  UpdateTime : LocalDateTime
+}
+
+entity "SportRecord\n(运动记录表)" as SportRecord {
+  *Id : Long <<PK>>
+  --
+  *SportId : Integer <<FK>>
+  *UserId : Integer <<FK>>
+  RecordTime : LocalDateTime
+  Duration : Integer
+  CaloriesBurned : Double
+  CreateTime : LocalDateTime
+  UpdateTime : LocalDateTime
+}
+
+entity "HealthIndicatorType\n(健康指标分类表)" as HealthIndicatorType {
+  *Id : Long <<PK>>
+  --
+  *Name : String
+  BelongUserId : Integer <<FK>>
+  IsComm : Boolean
+  CreateTime : LocalDateTime
+  UpdateTime : LocalDateTime
+}
+
+entity "HealthIndicator\n(健康指标表)" as HealthIndicator {
+  *Id : Long <<PK>>
+  --
+  *Name : String
+  BelongUserId : Integer <<FK>>
+  Content : String
+  Cover : String
+  IsComm : Boolean
+  Threshold : String
+  HealthIndicatorTypeId : Integer <<FK>>
+  CreateTime : LocalDateTime
+  UpdateTime : LocalDateTime
+}
+
+entity "HealthIndicatorRecord\n(健康指标记录表)" as HealthIndicatorRecord {
+  *Id : Long <<PK>>
+  --
+  *HealthIndicatorId : Integer <<FK>>
+  *HealthIndicatorTypeId : Integer <<FK>>
+  *RecordUserId : Integer <<FK>>
+  RecordTime : LocalDateTime
+  RecordValue : Double
+  IsAbnormity : String
+  CreateTime : LocalDateTime
+  UpdateTime : LocalDateTime
+}
+
+entity "HealthArticleType\n(健康知识分类表)" as HealthArticleType {
+  *Id : Long <<PK>>
+  --
+  *Name : String
+  CreateTime : LocalDateTime
+  UpdateTime : LocalDateTime
+}
+
+entity "HealthArticle\n(健康知识表)" as HealthArticle {
+  *Id : Long <<PK>>
+  --
+  *Title : String
+  HealthArticleTypeId : Integer <<FK>>
+  Cover : String
+  PublishUserId : Integer <<FK>>
+  Content : String
+  ViewCount : Integer
+  AuditStatus : Integer
+  AuditTime : LocalDateTime
+  AuditReply : String
+  AuditUserId : Integer <<FK>>
+  CreateTime : LocalDateTime
+  UpdateTime : LocalDateTime
+}
+
+entity "HealthNotice\n(健康提醒表)" as HealthNotice {
+  *Id : Long <<PK>>
+  --
+  PublishUserId : Integer <<FK>>
+  Content : String
+  Title : String
+  Num : Integer
+  RemindTime : LocalDateTime
+  RemindType : String
+  IsRemind : Boolean
+  CreateTime : LocalDateTime
+  UpdateTime : LocalDateTime
+}
+
+' 关系定义
+FoodType ||--o{ Food : 包含
+FoodUnit ||--o{ Food : 使用
+Food ||--o{ DietRecord : 记录
+
+User ||--o{ DietRecord : 拥有
+User ||--o{ SportRecord : 拥有
+User ||--o{ HealthIndicatorRecord : 拥有
+User ||--o{ HealthNotice : 拥有
+User ||--o{ Recipe : 发布
+User ||--o{ Recipe : 审核
+User ||--o{ HealthArticle : 发布
+User ||--o{ HealthArticle : 审核
+User ||--o{ HealthIndicatorType : 拥有
+User ||--o{ HealthIndicator : 拥有
+
+Sport ||--o{ SportRecord : 记录
+SportUnit ||--o{ Sport : 使用
+
+HealthIndicatorType ||--o{ HealthIndicator : 包含
+HealthIndicator ||--o{ HealthIndicatorRecord : 记录
+HealthArticleType ||--o{ HealthArticle : 包含
+
+note right of User
+  用户表
+  - 存储用户基本信息
+  - 支持微信登录
+  - 角色权限管理
+end note
+
+note right of Food
+  食物表
+  - 存储食物营养信息
+  - 关联食物分类
+  - 关联食物单位
+end note
+
+note right of Recipe
+  食谱表
+  - 存储食谱信息
+  - 支持视频和图片
+  - 支持审核机制
+end note
+
+note right of DietRecord
+  饮食记录表
+  - 记录用户饮食
+  - 计算总热量
+  - 支持统计分析
+end note
+
+note right of Sport
+  运动表
+  - 存储运动信息
+  - 包含运动介绍
+  - 关联运动单位
+end note
+
+note right of SportRecord
+  运动记录表
+  - 记录用户运动
+  - 计算消耗热量
+  - 支持统计分析
+end note
+
+note right of HealthIndicator
+  健康指标表
+  - 存储健康指标
+  - 支持阈值设置
+  - 支持公用和私有
+end note
+
+note right of HealthIndicatorRecord
+  健康指标记录表
+  - 记录健康数据
+  - 标记异常值
+  - 支持统计分析
+end note
+
+note right of HealthArticle
+  健康知识表
+  - 存储健康文章
+  - 支持审核机制
+  - 支持推荐算法
+end note
+
+note right of HealthNotice
+  健康提醒表
+  - 存储健康提醒
+  - 支持定时提醒
+  - 支持提醒类型
+end note
+
+@enduml

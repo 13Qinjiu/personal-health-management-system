@@ -1,0 +1,110 @@
+@startuml 运动管理模块-完整架构
+
+package "前端层" {
+    [SportList.vue] as SportList
+    [SportUnitList.vue] as SportUnitList
+    [SportRecordList.vue] as SportRecordList
+    [PaginationTable] as Table
+    [SigleSelect] as Select
+    [UploadImages] as Upload
+}
+
+package "控制层" {
+    [SportController] as SportController
+    [SportUnitController] as SportUnitController
+    [SportRecordController] as SportRecordController
+}
+
+package "服务层" {
+    [SportService] as SportService
+    [SportServiceImpl] as SportServiceImpl
+    [SportUnitService] as SportUnitService
+    [SportUnitServiceImpl] as SportUnitServiceImpl
+    [SportRecordService] as SportRecordService
+    [SportRecordServiceImpl] as SportRecordServiceImpl
+}
+
+package "数据访问层" {
+    [SportMapper] as SportMapper
+    [SportUnitMapper] as SportUnitMapper
+    [SportRecordMapper] as SportRecordMapper
+}
+
+package "实体层" {
+    [Sport] as Sport
+    [SportDto] as SportDto
+    [SportUnit] as SportUnit
+    [SportUnitDto] as SportUnitDto
+    [SportRecord] as SportRecord
+    [SportRecordDto] as SportRecordDto
+    [AppUserDto] as AppUserDto
+    [PagedResult] as PagedResult
+}
+
+package "外部服务" {
+    [数据库] as DB
+}
+
+' 前端到控制器
+SportList --> SportController : HTTP POST /Sport/List
+SportList --> SportController : HTTP POST /Sport/CreateOrEdit
+SportList --> SportController : HTTP POST /Sport/Delete
+SportList --> SportController : HTTP POST /Sport/Get
+SportUnitList --> SportUnitController : HTTP POST /SportUnit/List
+SportUnitList --> SportUnitController : HTTP POST /SportUnit/CreateOrEdit
+SportUnitList --> SportUnitController : HTTP POST /SportUnit/Delete
+SportUnitList --> SportUnitController : HTTP POST /SportUnit/Get
+SportRecordList --> SportRecordController : HTTP POST /SportRecord/List
+SportRecordList --> SportRecordController : HTTP POST /SportRecord/CreateOrEdit
+SportRecordList --> SportRecordController : HTTP POST /SportRecord/Delete
+SportRecordList --> SportRecordController : HTTP POST /SportRecord/Get
+SportRecordList --> SportRecordController : HTTP POST /SportRecord/SportRecordSummary
+
+' 控制器到服务层
+SportController --> SportService : 调用服务方法
+SportService <|.. SportServiceImpl : 实现
+SportUnitController --> SportUnitService : 调用服务方法
+SportUnitService <|.. SportUnitServiceImpl : 实现
+SportRecordController --> SportRecordService : 调用服务方法
+SportRecordService <|.. SportRecordServiceImpl : 实现
+
+' 服务层到数据访问层
+SportServiceImpl --> SportMapper : 数据库操作
+SportUnitServiceImpl --> SportUnitMapper : 数据库操作
+SportUnitServiceImpl --> SportMapper : 查询运动
+SportRecordServiceImpl --> SportRecordMapper : 数据库操作
+SportRecordServiceImpl --> SportMapper : 查询运动
+SportRecordServiceImpl --> SportUnitMapper : 查询运动单位
+SportRecordServiceImpl --> AppUserMapper : 查询用户
+
+note left of SportList
+  运动参考列表页面
+  ElementUI组件
+  支持CRUD操作
+end note
+
+note left of SportUnitList
+  运动单位列表页面
+  ElementUI组件
+  支持CRUD操作
+end note
+
+note left of SportRecordList
+  运动记录列表页面
+  ElementUI组件
+  支持CRUD操作和统计
+end note
+
+note right of SportController
+  运动参考管理控制器
+  RESTful API
+  处理运动参考CRUD操作
+end note
+
+note right of SportRecordController
+  运动记录管理控制器
+  RESTful API
+  包含运动统计功能
+end note
+
+@enduml

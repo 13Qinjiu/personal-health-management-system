@@ -1,0 +1,102 @@
+@startuml 个人运动健康管理系统-部署图
+
+skinparam componentStyle rectangle
+skinparam backgroundColor #FFFFFF
+skinparam shadowing true
+skinparam rectangle {
+    RoundCorner 5
+    BorderColor #333333
+    BorderThickness 2
+}
+skinparam node {
+    BackgroundColor #FFFFFF
+    BorderColor #333333
+    BorderThickness 2
+}
+skinparam packageStyle rectangle
+
+title 个人运动健康管理系统部署图
+
+' 云端部署环境
+package "云端测试环境" as CloudEnv <<Cloud>> #E8F5E9 {
+    
+    node "云服务器\n(阿里云/腾讯云)" as CloudServer #C8E6C9 {
+        node "CentOS 7\n(8GB+ RAM)" as CloudOS #A5D6A7
+        node "Java 17" as CloudJDK #A5D6A7
+        node "MySQL 8.0.33" as CloudMySQL #A5D6A7
+        node "Redis" as CloudRedis #A5D6A7
+        node "Tomcat\n(内嵌于Spring Boot)" as CloudTomcat #A5D6A7
+        node "Spring Boot 3.3.1\n应用服务器" as CloudApp #A5D6A7
+        
+        CloudOS -down-> CloudJDK : 运行环境
+        CloudOS -down-> CloudMySQL : 数据库服务
+        CloudOS -down-> CloudRedis : 缓存服务
+        CloudOS -down-> CloudTomcat : Web容器
+        CloudOS -down-> CloudApp : 应用部署
+        CloudApp -down-> CloudTomcat : 部署
+    }
+    
+    node "云数据库服务" as CloudDBService #C8E6C9 {
+        node "MySQL实例" as MySQLInstance #A5D6A7
+        node "Redis实例" as RedisInstance #A5D6A7
+    }
+    
+    CloudMySQL -right-> MySQLInstance : 主从复制
+    CloudRedis -right-> RedisInstance : 集群模式
+}
+
+' 本地部署环境
+package "本地测试环境" as LocalEnv <<Local>> #E3F2FD {
+    
+    node "本地开发机" as LocalDev #BBDEFB {
+        node "Windows 10/11\n(8GB+ RAM)" as LocalOS #90CAF9
+        node "Java 17" as LocalJDK #90CAF9
+        node "MySQL 8.0.33" as LocalMySQL #90CAF9
+        node "Redis" as LocalRedis #90CAF9
+        node "Tomcat\n(内嵌于Spring Boot)" as LocalTomcat #90CAF9
+        node "Spring Boot 3.3.1\n应用服务器" as LocalApp #90CAF9
+        
+        LocalOS -down-> LocalJDK : 运行环境
+        LocalOS -down-> LocalMySQL : 数据库服务
+        LocalOS -down-> LocalRedis : 缓存服务
+        LocalOS -down-> LocalTomcat : Web容器
+        LocalOS -down-> LocalApp : 应用部署
+        LocalApp -down-> LocalTomcat : 部署
+    }
+}
+
+' 支付沙盒测试环境
+package "支付宝沙盒\n测试环境" as AliSandbox #FFECB3 {
+    node "支付宝沙盒\n支付接口" as AliPayAPI #FFE082
+    node "支付宝沙盒\n商户平台" as AliMerchant #FFE082
+    node "支付宝沙盒\n测试账号" as AliTestAccount #FFE082
+    
+    AliMerchant -down-> AliPayAPI : 调用接口
+    AliTestAccount -down-> AliMerchant : 登录测试
+}
+
+' 客户端部署
+package "客户端设备" as ClientDevices #FFF3E0 {
+    
+    node "Web客户端" as WebClient #FFE0B2 {
+        node "浏览器\n(Chrome/Firefox)" as Browser #FFCC80
+        node "Vue 3应用" as VueApp #FFCC80
+        Browser -down-> VueApp : 运行
+    }
+    
+    node "移动客户端" as MobileClient #FFE0B2 {
+        node "微信小程序" as WeChatMini #FFCC80
+        node "uni-app框架" as UniApp #FFCC80
+        UniApp -down-> WeChatMini : 编译
+    }
+}
+
+' 网络连接
+ClientDevices -down-> CloudEnv : HTTPS :443 : 公网
+ClientDevices -down-> LocalEnv : HTTP :8080 : 本地网络
+
+' 支付接口连接
+CloudApp -right-> AliSandbox : 支付接口调用
+LocalApp -right-> AliSandbox : 支付接口调用
+
+@enduml

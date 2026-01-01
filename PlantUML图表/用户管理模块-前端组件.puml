@@ -1,0 +1,159 @@
+@startuml 用户管理模块-前端组件
+
+' 用户列表组件
+class UserList {
+    - searchForm: Object
+    - formData: Object
+    - editorShow: Boolean
+    - editModalForm: Ref
+    - PaginationTableId: Ref
+    - columnList: Array
+    - editModalFormRules: Object
+    + setup(): void
+    - SearchClick(): void
+    - ResetClick(): void
+    - ShowEditModal(id: Long): void
+    - CreateOrEditForm(): void
+    - ShowDeleteModal(id: Long): void
+    - ResetPassword(id: Long): void
+}
+
+' 用户个人信息组件
+class UserPerson {
+    - editShow: Boolean
+    - formData: Object
+    - editModalForm: Ref
+    - rules: Object
+    + setup(): void
+    - ShowEditModal(): void
+    - CreateOrEdit(): void
+}
+
+' 分页表格组件
+class PaginationTable {
+    - url: String
+    - column: Array
+    - data: Array
+    - total: Integer
+    - currentPage: Integer
+    - pageSize: Integer
+    + Reload(where: Object): void
+    + GetSelectedRows(): Array
+    + ClearSelection(): void
+}
+
+' 单选下拉组件
+class SigleSelect {
+    - url: String
+    - columnName: String
+    - columnValue: String
+    - columnLabel: String
+    - options: Array
+    + setup(): void
+    - LoadOptions(): void
+}
+
+' 图片上传组件
+class UploadImages {
+    - limit: Integer
+    - fileList: Array
+    + setup(): void
+    - HandleRemove(file: Object): void
+    - HandlePreview(file: Object): void
+}
+
+' 导出按钮组件
+class ExportButton {
+    - exportUrl: String
+    - where: Object
+    + setup(): void
+    - Export(): void
+}
+
+' Pinia Store
+class useCommonStore {
+    - state: Object
+    - token: String
+    - userInfo: Object
+    - userId: Integer
+    + Login(data: Object): Promise<Object>
+    + Logout(): void
+    + GetInfo(): void
+    + GetUserId(): Integer
+}
+
+' API请求函数
+class Post {
+    + {static} (url: String, data: Object): Promise<Object>
+}
+
+' 消息提示
+class ElMessage {
+    + {static} success(message: String): void
+    + {static} error(message: String): void
+    + {static} warning(message: String): void
+}
+
+' 消息框
+class ElMessageBox {
+    + {static} confirm(message: String, title: String, options: Object): Promise<Object>
+}
+
+' 关系
+UserList --> PaginationTable : 使用
+UserList --> SigleSelect : 使用
+UserList --> UploadImages : 使用
+UserList --> ExportButton : 使用
+UserList --> Post : 调用
+UserList --> ElMessage : 使用
+UserList --> ElMessageBox : 使用
+UserPerson --> UploadImages : 使用
+UserPerson --> Post : 调用
+UserPerson --> useCommonStore : 使用
+UserPerson --> ElMessage : 使用
+useCommonStore --> Post : 调用
+
+note top of UserList
+  用户列表页面组件
+  包含搜索、新增、编辑、
+  删除、重置密码等功能
+  支持分页和条件查询
+end note
+
+note top of UserPerson
+  用户个人信息组件
+  当前用户修改自己的
+  基础信息
+end note
+
+note top of PaginationTable
+  分页表格组件
+  封装表格和分页逻辑
+  支持排序和自定义列
+end note
+
+note top of SigleSelect
+  单选下拉组件
+  从API加载选项数据
+  支持自定义字段映射
+end note
+
+note top of UploadImages
+  图片上传组件
+  支持多图上传
+  限制上传数量
+end note
+
+note top of ExportButton
+  导出按钮组件
+  导出Excel文件
+  支持条件导出
+end note
+
+note top of useCommonStore
+  Pinia状态管理
+  管理用户登录状态
+  Token和用户信息
+end note
+
+@enduml

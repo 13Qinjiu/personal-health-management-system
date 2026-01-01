@@ -1,0 +1,174 @@
+@startuml 3.2-健康管理顺序图
+
+actor "用户" as User
+participant "健康管理页面" as HealthPage
+participant "Axios" as Axios
+participant "HealthIndicatorController" as IndicatorController
+participant "HealthArticleController" as ArticleController
+participant "HealthNoticeController" as NoticeController
+participant "HealthIndicatorService" as IndicatorService
+participant "HealthArticleService" as ArticleService
+participant "HealthNoticeService" as NoticeService
+participant "HealthIndicatorMapper" as IndicatorMapper
+participant "HealthArticleMapper" as ArticleMapper
+participant "HealthNoticeMapper" as NoticeMapper
+participant "MySQL数据库" as MySQL
+
+== 健康指标查询流程 ==
+
+User -> HealthPage : 点击健康指标管理
+HealthPage -> Axios : 发送指标列表请求\nGET /HealthIndicator/List
+Axios -> IndicatorController : HTTP请求
+IndicatorController -> IndicatorService : list(input)
+IndicatorService -> IndicatorMapper : selectPage(input)
+IndicatorMapper -> MySQL : SELECT * FROM health_indicator\nWHERE name LIKE ? AND type_id = ?\nLIMIT ?, ?
+MySQL --> IndicatorMapper : 指标数据列表
+IndicatorMapper --> IndicatorService : Page<HealthIndicator>对象
+IndicatorService -> IndicatorService : 转换为DTO
+IndicatorService --> IndicatorController : PagedResult<HealthIndicatorDto>
+IndicatorController --> Axios : JSON响应
+Axios --> HealthPage : 返回数据
+HealthPage -> HealthPage : 渲染指标列表
+HealthPage --> User : 显示健康指标
+
+== 健康指标记录添加流程 ==
+
+User -> HealthPage : 点击添加健康记录
+HealthPage -> HealthPage : 显示添加对话框
+User -> HealthPage : 选择健康指标
+HealthPage -> Axios : 发送指标列表请求\nGET /HealthIndicator/List
+Axios -> IndicatorController : HTTP请求
+IndicatorController -> IndicatorService : list(input)
+IndicatorService -> IndicatorMapper : selectPage(input)
+IndicatorMapper -> MySQL : SELECT * FROM health_indicator
+MySQL --> IndicatorMapper : 指标数据
+IndicatorMapper --> IndicatorService : Page<HealthIndicator>
+IndicatorService --> IndicatorController : PagedResult<HealthIndicatorDto>
+IndicatorController --> Axios : JSON响应
+Axios --> HealthPage : 返回数据
+HealthPage -> HealthPage : 显示指标选择器
+User -> HealthPage : 选择指标并输入数值
+HealthPage -> HealthPage : 记录当前时间
+HealthPage -> Axios : 发送添加记录请求\nPOST /HealthIndicatorRecord/CreateOrEdit
+Axios -> IndicatorController : HTTP请求
+IndicatorController -> IndicatorService : createRecord(input)
+IndicatorService -> IndicatorService : 获取指标阈值
+IndicatorService -> IndicatorService : 判断是否异常
+IndicatorService -> IndicatorMapper : insertRecord(record)
+IndicatorMapper -> MySQL : INSERT INTO health_indicator_record VALUES (...)
+MySQL --> IndicatorMapper : 插入成功
+IndicatorMapper --> IndicatorService : 返回ID
+IndicatorService -> IndicatorService : 转换为DTO
+IndicatorService --> IndicatorController : HealthIndicatorRecordDto
+IndicatorController --> Axios : JSON响应
+Axios --> HealthPage : 返回数据
+HealthPage -> HealthPage : 刷新记录列表
+HealthPage -> HealthPage : 关闭对话框
+HealthPage --> User : 记录添加成功
+
+== 健康知识推荐流程 ==
+
+User -> HealthPage : 点击健康知识
+HealthPage -> Axios : 发送推荐请求\nPOST /HealthArticle/RecommendList
+Axios -> ArticleController : HTTP请求
+ArticleController -> ArticleService : recommendList(input)
+ArticleService -> ArticleService : 获取用户健康记录
+ArticleService -> ArticleService : 分析用户健康状况
+ArticleService -> ArticleService : 内容推荐算法
+ArticleService -> ArticleMapper : selectRecommend(input)
+ArticleMapper -> MySQL : SELECT * FROM health_article\nWHERE audit_status = 1\nORDER BY view_count DESC\nLIMIT 10
+MySQL --> ArticleMapper : 文章列表
+ArticleMapper --> ArticleService : List<HealthArticle>对象
+ArticleService -> ArticleService : 计算相似度
+ArticleService -> ArticleService : 排序并返回
+ArticleService --> ArticleController : List<HealthArticleDto>
+ArticleController --> Axios : JSON响应
+Axios --> HealthPage : 返回数据
+HealthPage -> HealthPage : 渲染推荐文章
+HealthPage --> User : 显示推荐文章
+
+== 健康知识浏览流程 ==
+
+User -> HealthPage : 点击文章标题
+HealthPage -> Axios : 发送文章详情请求\nGET /HealthArticle/Get
+Axios -> ArticleController : HTTP请求
+ArticleController -> ArticleService : get(input)
+ArticleService -> ArticleMapper : selectById(id)
+ArticleMapper -> MySQL : SELECT * FROM health_article WHERE id = ?
+MySQL --> ArticleMapper : 文章数据
+ArticleMapper --> ArticleService : HealthArticle对象
+ArticleService -> ArticleService : 转换为DTO
+ArticleService -> ArticleMapper : updateViewCount(id)
+ArticleMapper -> MySQL : UPDATE health_article SET view_count = view_count + 1 WHERE id = ?
+MySQL --> ArticleMapper : 更新成功
+ArticleService --> ArticleController : HealthArticleDto
+ArticleController --> Axios : JSON响应
+Axios --> HealthPage : 返回数据
+HealthPage -> HealthPage : 显示文章详情
+HealthPage --> User : 显示文章内容
+
+== 健康提醒设置流程 ==
+
+User -> HealthPage : 点击健康提醒
+HealthPage -> Axios : 发送提醒列表请求\nGET /HealthNotice/List
+Axios -> NoticeController : HTTP请求
+NoticeController -> NoticeService : list(input)
+NoticeService -> NoticeMapper : selectPage(input)
+NoticeMapper -> MySQL : SELECT * FROM health_notice\nWHERE user_id = ?\nLIMIT ?, ?
+MySQL --> NoticeMapper : 提醒数据列表
+NoticeMapper --> NoticeService : Page<HealthNotice>对象
+NoticeService -> NoticeService : 转换为DTO
+NoticeService --> NoticeController : PagedResult<HealthNoticeDto>
+NoticeController --> Axios : JSON响应
+Axios --> HealthPage : 返回数据
+HealthPage -> HealthPage : 渲染提醒列表
+HealthPage --> User : 显示健康提醒
+
+User -> HealthPage : 点击添加提醒
+HealthPage -> HealthPage : 显示添加对话框
+User -> HealthPage : 输入提醒信息\n(标题、内容、提醒时间、提醒类型)
+HealthPage -> HealthPage : 表单验证
+HealthPage -> Axios : 发送添加请求\nPOST /HealthNotice/CreateOrEdit
+Axios -> NoticeController : HTTP请求
+NoticeController -> NoticeService : createOrEdit(input)
+NoticeService -> NoticeService : 验证数据
+NoticeService -> NoticeMapper : insert(notice)
+NoticeMapper -> MySQL : INSERT INTO health_notice VALUES (...)
+MySQL --> NoticeMapper : 插入成功
+NoticeMapper --> NoticeService : 返回ID
+NoticeService -> NoticeService : 转换为DTO
+NoticeService --> NoticeController : HealthNoticeDto
+NoticeController --> Axios : JSON响应
+Axios --> HealthPage : 返回数据
+HealthPage -> HealthPage : 刷新提醒列表
+HealthPage -> HealthPage : 关闭对话框
+HealthPage --> User : 提醒添加成功
+
+== 健康统计流程 ==
+
+User -> HealthPage : 点击健康统计
+HealthPage -> Axios : 发送统计请求\nPOST /HealthIndicatorRecord/RecordListStatistics
+Axios -> IndicatorController : HTTP请求
+IndicatorController -> IndicatorService : recordListStatistics(input)
+IndicatorService -> IndicatorMapper : selectStatistics(input)
+IndicatorMapper -> MySQL : SELECT indicator_id, AVG(record_value)\nFROM health_indicator_record\nWHERE user_id = ? AND record_time BETWEEN ? AND ?\nGROUP BY indicator_id
+MySQL --> IndicatorMapper : 统计数据
+IndicatorMapper --> IndicatorService : List<HealthIndicatorRecordGroupDto>
+IndicatorService -> IndicatorService : 计算平均值、最大值、最小值
+IndicatorService --> IndicatorController : 统计结果
+IndicatorController --> Axios : JSON响应
+Axios --> HealthPage : 返回数据
+HealthPage -> HealthPage : 渲染统计图表
+HealthPage --> User : 显示健康统计
+
+note over User, MySQL
+  健康管理流程
+  - 健康指标CRUD操作
+  - 健康记录管理
+  - 异常检测和标记
+  - 健康知识推荐
+  - 健康提醒设置
+  - 健康统计分析
+end note
+
+@enduml

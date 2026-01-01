@@ -1,0 +1,405 @@
+@startuml 健康管理模块-实体与DTO类
+
+' 健康指标分类实体类
+class HealthIndicatorType {
+    - id: Long
+    - name: String
+    - belongUserId: Integer
+    - isComm: Boolean
+    + getId(): Long
+    + setId(id: Long): void
+    + getName(): String
+    + setName(name: String): void
+    + getBelongUserId(): Integer
+    + setBelongUserId(belongUserId: Integer): void
+    + getIsComm(): Boolean
+    + setIsComm(isComm: Boolean): void
+    + MapToDto(): HealthIndicatorTypeDto
+}
+
+' 健康指标分类DTO类
+class HealthIndicatorTypeDto {
+    - id: Long
+    - name: String
+    - belongUserId: Integer
+    - isComm: Boolean
+    - belongUserDto: AppUserDto
+    - healthIndicatorDtoList: List<HealthIndicatorDto>
+    + getId(): Long
+    + setId(id: Long): void
+    + getName(): String
+    + setName(name: String): void
+    + getBelongUserId(): Integer
+    + setBelongUserId(belongUserId: Integer): void
+    + getIsComm(): Boolean
+    + setIsComm(isComm: Boolean): void
+    + getBelongUserDto(): AppUserDto
+    + setBelongUserDto(belongUserDto: AppUserDto): void
+    + getHealthIndicatorDtoList(): List<HealthIndicatorDto>
+    + setHealthIndicatorDtoList(healthIndicatorDtoList: List<HealthIndicatorDto>): void
+    + MapToEntity(): HealthIndicatorType
+}
+
+' 健康指标实体类
+class HealthIndicator {
+    - id: Long
+    - name: String
+    - belongUserId: Integer
+    - content: String
+    - cover: String
+    - isComm: Boolean
+    - threshold: String
+    - healthIndicatorTypeId: Integer
+    + getId(): Long
+    + setId(id: Long): void
+    + getName(): String
+    + setName(name: String): void
+    + getBelongUserId(): Integer
+    + setBelongUserId(belongUserId: Integer): void
+    + getContent(): String
+    + setContent(content: String): void
+    + getCover(): String
+    + setCover(cover: String): void
+    + getIsComm(): Boolean
+    + setIsComm(isComm: Boolean): void
+    + getThreshold(): String
+    + setThreshold(threshold: String): void
+    + getHealthIndicatorTypeId(): Integer
+    + setHealthIndicatorTypeId(healthIndicatorTypeId: Integer): void
+    + MapToDto(): HealthIndicatorDto
+}
+
+' 健康指标DTO类
+class HealthIndicatorDto {
+    - id: Long
+    - name: String
+    - belongUserId: Integer
+    - content: String
+    - cover: String
+    - isComm: Boolean
+    - threshold: String
+    - healthIndicatorTypeId: Integer
+    - healthIndicatorTypeName: String
+    - belongUserDto: AppUserDto
+    - healthIndicatorTypeDto: HealthIndicatorTypeDto
+    + getId(): Long
+    + setId(id: Long): void
+    + getName(): String
+    + setName(name: String): void
+    + getBelongUserId(): Integer
+    + setBelongUserId(belongUserId: Integer): void
+    + getContent(): String
+    + setContent(content: String): void
+    + getCover(): String
+    + setCover(cover: String): void
+    + getIsComm(): Boolean
+    + setIsComm(isComm: Boolean): void
+    + getThreshold(): String
+    + setThreshold(threshold: String): void
+    + getHealthIndicatorTypeId(): Integer
+    + setHealthIndicatorTypeId(healthIndicatorTypeId: Integer): void
+    + getHealthIndicatorTypeName(): String
+    + setHealthIndicatorTypeName(healthIndicatorTypeName: String): void
+    + getBelongUserDto(): AppUserDto
+    + setBelongUserDto(belongUserDto: AppUserDto): void
+    + getHealthIndicatorTypeDto(): HealthIndicatorTypeDto
+    + setHealthIndicatorTypeDto(healthIndicatorTypeDto: HealthIndicatorTypeDto): void
+    + MapToEntity(): HealthIndicator
+}
+
+' 健康指标记录实体类
+class HealthIndicatorRecord {
+    - id: Long
+    - healthIndicatorId: Integer
+    - healthIndicatorTypeId: Integer
+    - recordUserId: Integer
+    - recordTime: LocalDateTime
+    - recordValue: Double
+    - isAbnormity: String
+    + getId(): Long
+    + setId(id: Long): void
+    + getHealthIndicatorId(): Integer
+    + setHealthIndicatorId(healthIndicatorId: Integer): void
+    + getHealthIndicatorTypeId(): Integer
+    + setHealthIndicatorTypeId(healthIndicatorTypeId: Integer): void
+    + getRecordUserId(): Integer
+    + setRecordUserId(recordUserId: Integer): void
+    + getRecordTime(): LocalDateTime
+    + setRecordTime(recordTime: LocalDateTime): void
+    + getRecordValue(): Double
+    + setRecordValue(recordValue: Double): void
+    + getIsAbnormity(): String
+    + setIsAbnormity(isAbnormity: String): void
+    + MapToDto(): HealthIndicatorRecordDto
+}
+
+' 健康指标记录DTO类
+class HealthIndicatorRecordDto {
+    - id: Long
+    - healthIndicatorId: Integer
+    - healthIndicatorTypeId: Integer
+    - recordUserId: Integer
+    - recordTime: LocalDateTime
+    - recordValue: Double
+    - isAbnormity: String
+    - healthIndicatorDto: HealthIndicatorDto
+    - recordUserDto: AppUserDto
+    - healthIndicatorTypeDto: HealthIndicatorTypeDto
+    + getId(): Long
+    + setId(id: Long): void
+    + getHealthIndicatorId(): Integer
+    + setHealthIndicatorId(healthIndicatorId: Integer): void
+    + getHealthIndicatorTypeId(): Integer
+    + setHealthIndicatorTypeId(healthIndicatorTypeId: Integer): void
+    + getRecordUserId(): Integer
+    + setRecordUserId(recordUserId: Integer): void
+    + getRecordTime(): LocalDateTime
+    + setRecordTime(recordTime: LocalDateTime): void
+    + getRecordValue(): Double
+    + setRecordValue(recordValue: Double): void
+    + getIsAbnormity(): String
+    + setIsAbnormity(isAbnormity: String): void
+    + getHealthIndicatorDto(): HealthIndicatorDto
+    + setHealthIndicatorDto(healthIndicatorDto: HealthIndicatorDto): void
+    + getRecordUserDto(): AppUserDto
+    + setRecordUserDto(recordUserDto: AppUserDto): void
+    + getHealthIndicatorTypeDto(): HealthIndicatorTypeDto
+    + setHealthIndicatorTypeDto(healthIndicatorTypeDto: HealthIndicatorTypeDto): void
+    + MapToEntity(): HealthIndicatorRecord
+}
+
+' 健康知识实体类
+class HealthArticle {
+    - id: Long
+    - title: String
+    - healthArticleTypeId: Integer
+    - cover: String
+    - publishUserId: Integer
+    - content: String
+    - viewCount: Integer
+    - auditStatus: Integer
+    - auditTime: LocalDateTime
+    - auditReply: String
+    - auditUserId: Integer
+    + getId(): Long
+    + setId(id: Long): void
+    + getTitle(): String
+    + setTitle(title: String): void
+    + getHealthArticleTypeId(): Integer
+    + setHealthArticleTypeId(healthArticleTypeId: Integer): void
+    + getCover(): String
+    + setCover(cover: String): void
+    + getPublishUserId(): Integer
+    + setPublishUserId(publishUserId: Integer): void
+    + getContent(): String
+    + setContent(content: String): void
+    + getViewCount(): Integer
+    + setViewCount(viewCount: Integer): void
+    + getAuditStatus(): Integer
+    + setAuditStatus(auditStatus: Integer): void
+    + getAuditTime(): LocalDateTime
+    + setAuditTime(auditTime: LocalDateTime): void
+    + getAuditReply(): String
+    + setAuditReply(auditReply: String): void
+    + getAuditUserId(): Integer
+    + setAuditUserId(auditUserId: Integer): void
+    + MapToDto(): HealthArticleDto
+}
+
+' 健康知识DTO类
+class HealthArticleDto {
+    - id: Long
+    - title: String
+    - healthArticleTypeId: Integer
+    - cover: String
+    - publishUserId: Integer
+    - content: String
+    - viewCount: Integer
+    - auditStatus: Integer
+    - auditStatusFormat: String
+    - auditTime: LocalDateTime
+    - auditReply: String
+    - auditUserId: Integer
+    - publishUserDto: AppUserDto
+    - auditUserDto: AppUserDto
+    - healthArticleTypeDto: HealthArticleTypeDto
+    - similarity: Double
+    + getId(): Long
+    + setId(id: Long): void
+    + getTitle(): String
+    + setTitle(title: String): void
+    + getHealthArticleTypeId(): Integer
+    + setHealthArticleTypeId(healthArticleTypeId: Integer): void
+    + getCover(): String
+    + setCover(cover: String): void
+    + getPublishUserId(): Integer
+    + setPublishUserId(publishUserId: Integer): void
+    + getContent(): String
+    + setContent(content: String): void
+    + getViewCount(): Integer
+    + setViewCount(viewCount: Integer): void
+    + getAuditStatus(): Integer
+    + setAuditStatus(auditStatus: Integer): void
+    + getAuditStatusFormat(): String
+    + setAuditStatusFormat(auditStatusFormat: String): void
+    + getAuditTime(): LocalDateTime
+    + setAuditTime(auditTime: LocalDateTime): void
+    + getAuditReply(): String
+    + setAuditReply(auditReply: String): void
+    + getAuditUserId(): Integer
+    + setAuditUserId(auditUserId: Integer): void
+    + getPublishUserDto(): AppUserDto
+    + setPublishUserDto(publishUserDto: AppUserDto): void
+    + getAuditUserDto(): AppUserDto
+    + setAuditUserDto(auditUserDto: AppUserDto): void
+    + getHealthArticleTypeDto(): HealthArticleTypeDto
+    + setHealthArticleTypeDto(healthArticleTypeDto: HealthArticleTypeDto): void
+    + getSimilarity(): Double
+    + setSimilarity(similarity: Double): void
+    + MapToEntity(): HealthArticle
+}
+
+' 健康提醒实体类
+class HealthNotice {
+    - id: Long
+    - publishUserId: Integer
+    - content: String
+    - title: String
+    - num: Integer
+    - remindTime: LocalDateTime
+    - remindType: String
+    - isRemind: Boolean
+    + getId(): Long
+    + setId(id: Long): void
+    + getPublishUserId(): Integer
+    + setPublishUserId(publishUserId: Integer): void
+    + getContent(): String
+    + setContent(content: String): void
+    + getTitle(): String
+    + setTitle(title: String): void
+    + getNum(): Integer
+    + setNum(num: Integer): void
+    + getRemindTime(): LocalDateTime
+    + setRemindTime(remindTime: LocalDateTime): void
+    + getRemindType(): String
+    + setRemindType(remindType: String): void
+    + getIsRemind(): Boolean
+    + setIsRemind(isRemind: Boolean): void
+    + MapToDto(): HealthNoticeDto
+}
+
+' 健康提醒DTO类
+class HealthNoticeDto {
+    - id: Long
+    - publishUserId: Integer
+    - content: String
+    - title: String
+    - num: Integer
+    - remindTime: LocalDateTime
+    - remindType: String
+    - isRemind: Boolean
+    - publishUserDto: AppUserDto
+    + getId(): Long
+    + setId(id: Long): void
+    + getPublishUserId(): Integer
+    + setPublishUserId(publishUserId: Integer): void
+    + getContent(): String
+    + setContent(content: String): void
+    + getTitle(): String
+    + setTitle(title: String): void
+    + getNum(): Integer
+    + setNum(num: Integer): void
+    + getRemindTime(): LocalDateTime
+    + setRemindTime(remindTime: LocalDateTime): void
+    + getRemindType(): String
+    + setRemindType(remindType: String): void
+    + getIsRemind(): Boolean
+    + setIsRemind(isRemind: Boolean): void
+    + getPublishUserDto(): AppUserDto
+    + setPublishUserDto(publishUserDto: AppUserDto): void
+    + MapToEntity(): HealthNotice
+}
+
+' 健康知识分类实体类
+class HealthArticleType {
+    - id: Long
+    - name: String
+    + getId(): Long
+    + setId(id: Long): void
+    + getName(): String
+    + setName(name: String): void
+    + MapToDto(): HealthArticleTypeDto
+}
+
+' 健康知识分类DTO类
+class HealthArticleTypeDto {
+    - id: Long
+    - name: String
+    + getId(): Long
+    + setId(id: Long): void
+    + getName(): String
+    + setName(name: String): void
+    + MapToEntity(): HealthArticleType
+}
+
+' 用户DTO类（引用）
+class AppUserDto {
+    - id: Long
+    - name: String
+    + getId(): Long
+    + setId(id: Long): void
+    + getName(): String
+    + setName(name: String): void
+}
+
+' 关系
+HealthIndicatorTypeDto ..> HealthIndicatorType : 转换映射
+HealthIndicatorDto ..> HealthIndicator : 转换映射
+HealthIndicatorRecordDto ..> HealthIndicatorRecord : 转换映射
+HealthArticleDto ..> HealthArticle : 转换映射
+HealthNoticeDto ..> HealthNotice : 转换映射
+HealthArticleTypeDto ..> HealthArticleType : 转换映射
+
+HealthIndicatorTypeDto *-- HealthIndicatorDto : 包含
+HealthIndicatorTypeDto --> AppUserDto : 关联
+HealthIndicatorDto --> AppUserDto : 关联
+HealthIndicatorDto --> HealthIndicatorTypeDto : 关联
+HealthIndicatorRecordDto --> HealthIndicatorDto : 关联
+HealthIndicatorRecordDto --> AppUserDto : 关联
+HealthIndicatorRecordDto --> HealthIndicatorTypeDto : 关联
+HealthArticleDto --> AppUserDto : 发布人
+HealthArticleDto --> AppUserDto : 审核人
+HealthArticleDto --> HealthArticleTypeDto : 关联
+HealthNoticeDto --> AppUserDto : 关联
+
+note right of HealthIndicatorType
+  健康指标分类实体类
+  管理健康指标分类
+  支持公用和私有分类
+end note
+
+note right of HealthIndicator
+  健康指标实体类
+  存储健康指标信息
+  包含阈值设置
+end note
+
+note right of HealthIndicatorRecord
+  健康指标记录实体类
+  记录用户健康数据
+  包含异常标记
+end note
+
+note right of HealthArticle
+  健康知识实体类
+  存储健康知识文章
+  支持审核机制
+end note
+
+note right of HealthNotice
+  健康提醒实体类
+  管理健康提醒信息
+  支持定时提醒
+end note
+
+@enduml

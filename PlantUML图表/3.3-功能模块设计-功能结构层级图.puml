@@ -1,0 +1,194 @@
+@startuml 3.3-功能模块设计-功能结构层级图
+
+skinparam rectangle {
+    BackgroundColor<<系统>> LightBlue
+    BackgroundColor<<模块>> LightGreen
+    BackgroundColor<<子模块>> LightYellow
+    BackgroundColor<<功能>> LightCyan
+}
+
+rectangle "个人健康管理系统" <<系统>> {
+    rectangle "用户管理模块" <<模块>> {
+        rectangle "用户信息管理" <<子模块>> {
+            rectangle "用户注册" <<功能>>
+            rectangle "用户登录" <<功能>>
+            rectangle "用户信息修改" <<功能>>
+            rectangle "密码修改" <<功能>>
+            rectangle "用户注销" <<功能>>
+        }
+        rectangle "用户权限管理" <<子模块>> {
+            rectangle "角色分配" <<功能>>
+            rectangle "权限控制" <<功能>>
+        }
+        rectangle "用户查询" <<子模块>> {
+            rectangle "用户列表查询" <<功能>>
+            rectangle "用户详情查询" <<功能>>
+            rectangle "用户搜索" <<功能>>
+        }
+    }
+
+    rectangle "饮食管理模块" <<模块>> {
+        rectangle "食物管理" <<子模块>> {
+            rectangle "食物列表查询" <<功能>>
+            rectangle "食物添加" <<功能>>
+            rectangle "食物修改" <<功能>>
+            rectangle "食物删除" <<功能>>
+            rectangle "食物搜索" <<功能>>
+        }
+        rectangle "食物分类管理" <<子模块>> {
+            rectangle "分类列表查询" <<功能>>
+            rectangle "分类添加" <<功能>>
+            rectangle "分类修改" <<功能>>
+            rectangle "分类删除" <<功能>>
+        }
+        rectangle "食物单位管理" <<子模块>> {
+            rectangle "单位列表查询" <<功能>>
+            rectangle "单位添加" <<功能>>
+            rectangle "单位修改" <<功能>>
+            rectangle "单位删除" <<功能>>
+        }
+        rectangle "食谱管理" <<子模块>> {
+            rectangle "食谱列表查询" <<功能>>
+            rectangle "食谱添加" <<功能>>
+            rectangle "食谱修改" <<功能>>
+            rectangle "食谱删除" <<功能>>
+            rectangle "食谱推荐" <<功能>>
+            rectangle "食谱审核" <<功能>>
+        }
+        rectangle "饮食记录管理" <<子模块>> {
+            rectangle "饮食记录添加" <<功能>>
+            rectangle "饮食记录修改" <<功能>>
+            rectangle "饮食记录删除" <<功能>>
+            rectangle "饮食记录查询" <<功能>>
+            rectangle "饮食统计" <<功能>>
+        }
+    }
+
+    rectangle "运动管理模块" <<模块>> {
+        rectangle "运动管理" <<子模块>> {
+            rectangle "运动列表查询" <<功能>>
+            rectangle "运动添加" <<功能>>
+            rectangle "运动修改" <<功能>>
+            rectangle "运动删除" <<功能>>
+            rectangle "运动搜索" <<功能>>
+        }
+        rectangle "运动单位管理" <<子模块>> {
+            rectangle "单位列表查询" <<功能>>
+            rectangle "单位添加" <<功能>>
+            rectangle "单位修改" <<功能>>
+            rectangle "单位删除" <<功能>>
+        }
+        rectangle "运动参考管理" <<子模块>> {
+            rectangle "参考列表查询" <<功能>>
+            rectangle "参考添加" <<功能>>
+            rectangle "参考修改" <<功能>>
+            rectangle "参考删除" <<功能>>
+        }
+        rectangle "运动记录管理" <<子模块>> {
+            rectangle "运动记录添加" <<功能>>
+            rectangle "运动记录修改" <<功能>>
+            rectangle "运动记录删除" <<功能>>
+            rectangle "运动记录查询" <<功能>>
+            rectangle "运动统计" <<功能>>
+        }
+    }
+
+    rectangle "健康管理模块" <<模块>> {
+        rectangle "健康指标分类管理" <<子模块>> {
+            rectangle "分类列表查询" <<功能>>
+            rectangle "分类添加" <<功能>>
+            rectangle "分类修改" <<功能>>
+            rectangle "分类删除" <<功能>>
+            rectangle "公用分类查询" <<功能>>
+        }
+        rectangle "健康指标管理" <<子模块>> {
+            rectangle "指标列表查询" <<功能>>
+            rectangle "指标添加" <<功能>>
+            rectangle "指标修改" <<功能>>
+            rectangle "指标删除" <<功能>>
+            rectangle "指标搜索" <<功能>>
+            rectangle "添加公共指标" <<功能>>
+        }
+        rectangle "健康指标记录管理" <<子模块>> {
+            rectangle "记录添加" <<功能>>
+            rectangle "记录修改" <<功能>>
+            rectangle "记录删除" <<功能>>
+            rectangle "记录查询" <<功能>>
+            rectangle "批量添加记录" <<功能>>
+            rectangle "今日记录查询" <<功能>>
+            rectangle "记录统计" <<功能>>
+        }
+        rectangle "健康知识管理" <<子模块>> {
+            rectangle "文章列表查询" <<功能>>
+            rectangle "文章添加" <<功能>>
+            rectangle "文章修改" <<功能>>
+            rectangle "文章删除" <<功能>>
+            rectangle "文章审核" <<功能>>
+            rectangle "文章推荐" <<功能>>
+            rectangle "文章浏览" <<功能>>
+        }
+        rectangle "健康提醒管理" <<子模块>> {
+            rectangle "提醒列表查询" <<功能>>
+            rectangle "提醒添加" <<功能>>
+            rectangle "提醒修改" <<功能>>
+            rectangle "提醒删除" <<功能>>
+            rectangle "定时提醒" <<功能>>
+        }
+    }
+
+    rectangle "系统管理模块" <<模块>> {
+        rectangle "数据备份" <<子模块>> {
+            rectangle "数据库备份" <<功能>>
+            rectangle "数据恢复" <<功能>>
+        }
+        rectangle "日志管理" <<子模块>> {
+            rectangle "操作日志查询" <<功能>>
+            rectangle "系统日志查询" <<功能>>
+        }
+        rectangle "系统配置" <<子模块>> {
+            rectangle "参数配置" <<功能>>
+            rectangle "系统设置" <<功能>>
+        }
+    }
+}
+
+note right of "用户管理模块"
+  用户管理模块
+  - 用户注册登录
+  - 用户信息管理
+  - 权限控制
+  - 用户查询
+end note
+
+note right of "饮食管理模块"
+  饮食管理模块
+  - 食物管理
+  - 食物分类和单位
+  - 食谱管理和推荐
+  - 饮食记录和统计
+end note
+
+note right of "运动管理模块"
+  运动管理模块
+  - 运动管理
+  - 运动单位和参考
+  - 运动记录管理
+  - 运动统计分析
+end note
+
+note right of "健康管理模块"
+  健康管理模块
+  - 健康指标管理
+  - 健康记录管理
+  - 健康知识管理
+  - 健康提醒管理
+end note
+
+note right of "系统管理模块"
+  系统管理模块
+  - 数据备份恢复
+  - 日志管理
+  - 系统配置
+end note
+
+@enduml

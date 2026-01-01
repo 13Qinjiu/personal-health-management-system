@@ -1,0 +1,170 @@
+@startuml 饮食管理模块-完整架构
+
+package "前端层" {
+    [FoodList.vue] as FoodList
+    [FoodTypeList.vue] as FoodTypeList
+    [FoodUnitList.vue] as FoodUnitList
+    [RecipeList.vue] as RecipeList
+    [DietRecordList.vue] as DietRecordList
+    [PaginationTable] as Table
+    [SigleSelect] as Select
+    [UploadImages] as Upload
+    [UploadVideo] as Video
+    [AIRichText] as RichText
+}
+
+package "控制层" {
+    [FoodController] as FoodController
+    [FoodTypeController] as FoodTypeController
+    [FoodUnitController] as FoodUnitController
+    [RecipeController] as RecipeController
+    [DietRecordController] as DietRecordController
+}
+
+package "服务层" {
+    [FoodService] as FoodService
+    [FoodServiceImpl] as FoodServiceImpl
+    [FoodTypeService] as FoodTypeService
+    [FoodTypeServiceImpl] as FoodTypeServiceImpl
+    [FoodUnitService] as FoodUnitService
+    [FoodUnitServiceImpl] as FoodUnitServiceImpl
+    [RecipeService] as RecipeService
+    [RecipeServiceImpl] as RecipeServiceImpl
+    [DietRecordService] as DietRecordService
+    [DietRecordServiceImpl] as DietRecordServiceImpl
+}
+
+package "数据访问层" {
+    [FoodMapper] as FoodMapper
+    [FoodTypeMapper] as FoodTypeMapper
+    [FoodUnitMapper] as FoodUnitMapper
+    [RecipeMapper] as RecipeMapper
+    [DietRecordMapper] as DietRecordMapper
+}
+
+package "实体层" {
+    [Food] as Food
+    [FoodDto] as FoodDto
+    [FoodType] as FoodType
+    [FoodTypeDto] as FoodTypeDto
+    [FoodUnit] as FoodUnit
+    [FoodUnitDto] as FoodUnitDto
+    [Recipe] as Recipe
+    [RecipeDto] as RecipeDto
+    [DietRecord] as DietRecord
+    [DietRecordDto] as DietRecordDto
+    [PagedResult] as PagedResult
+}
+
+package "外部服务" {
+    [数据库] as DB
+    [推荐算法引擎] as RecommendEngine
+}
+
+' 前端到控制器
+FoodList --> FoodController : HTTP POST /Food/List
+FoodList --> FoodController : HTTP POST /Food/CreateOrEdit
+FoodList --> FoodController : HTTP POST /Food/Delete
+FoodList --> FoodController : HTTP POST /Food/Get
+FoodTypeList --> FoodTypeController : HTTP请求
+FoodUnitList --> FoodUnitController : HTTP请求
+RecipeList --> RecipeController : HTTP POST /Recipe/List
+RecipeList --> RecipeController : HTTP POST /Recipe/CreateOrEdit
+RecipeList --> RecipeController : HTTP POST /Recipe/Delete
+RecipeList --> RecipeController : HTTP POST /Recipe/Audit
+RecipeList --> RecipeController : HTTP POST /Recipe/AddViewCount
+RecipeList --> RecipeController : HTTP POST /Recipe/RecommendList
+DietRecordList --> DietRecordController : HTTP请求
+
+' 控制器到服务层
+FoodController --> FoodService : 调用服务方法
+FoodService <|.. FoodServiceImpl : 实现
+FoodTypeController --> FoodTypeService : 调用服务方法
+FoodTypeService <|.. FoodTypeServiceImpl : 实现
+FoodUnitController --> FoodUnitService : 调用服务方法
+FoodUnitService <|.. FoodUnitServiceImpl : 实现
+RecipeController --> RecipeService : 调用服务方法
+RecipeService <|.. RecipeServiceImpl : 实现
+DietRecordController --> DietRecordService : 调用服务方法
+DietRecordService <|.. DietRecordServiceImpl : 实现
+
+' 服务层到数据访问层
+FoodServiceImpl --> FoodMapper : 数据库操作
+FoodServiceImpl --> FoodTypeMapper : 查询分类
+FoodMapper ..> Food : 操作
+FoodTypeServiceImpl --> FoodTypeMapper : 数据库操作
+FoodTypeMapper ..> FoodType : 操作
+FoodUnitServiceImpl --> FoodUnitMapper : 数据库操作
+FoodUnitServiceImpl --> FoodMapper : 查询食物
+FoodUnitMapper ..> FoodUnit : 操作
+RecipeServiceImpl --> RecipeMapper : 数据库操作
+RecipeServiceImpl --> AppUserMapper : 查询用户
+RecipeServiceImpl --> LikeRecordMapper : 查询点赞记录
+RecipeServiceImpl --> CollectRecordMapper : 查询收藏记录
+RecipeMapper ..> Recipe : 操作
+DietRecordServiceImpl --> DietRecordMapper : 数据库操作
+DietRecordServiceImpl --> FoodMapper : 查询食物
+DietRecordServiceImpl --> FoodUnitMapper : 查询单位
+DietRecordMapper ..> DietRecord : 操作
+
+' 服务层到实体层
+FoodServiceImpl --> FoodDto : 使用DTO
+FoodServiceImpl --> PagedResult : 返回分页结果
+FoodTypeServiceImpl --> FoodTypeDto : 使用DTO
+FoodUnitServiceImpl --> FoodUnitDto : 使用DTO
+RecipeServiceImpl --> RecipeDto : 使用DTO
+RecipeServiceImpl --> PagedResult : 返回分页结果
+DietRecordServiceImpl --> DietRecordDto : 使用DTO
+DietRecordServiceImpl --> PagedResult : 返回分页结果
+
+' 服务层到推荐算法
+RecipeServiceImpl --> RecommendEngine : 调用推荐算法
+
+' 数据访问层到数据库
+FoodMapper ..> DB : SQL操作
+FoodTypeMapper ..> DB : SQL操作
+FoodUnitMapper ..> DB : SQL操作
+RecipeMapper ..> DB : SQL操作
+DietRecordMapper ..> DB : SQL操作
+
+note left of FoodList
+  食物列表页面
+  ElementUI组件
+  支持CRUD操作
+end note
+
+note left of RecipeList
+  食谱列表页面
+  ElementUI组件
+  支持审核、推荐
+end note
+
+note right of FoodController
+  食物管理控制器
+  RESTful API
+end note
+
+note right of RecipeController
+  食谱管理控制器
+  RESTful API
+  包含推荐算法
+end note
+
+note right of RecipeServiceImpl
+  食谱服务实现
+  包含基于行为+权重的
+  协同过滤推荐算法
+end note
+
+note bottom of DB
+  MySQL数据库
+  存储饮食管理数据
+end note
+
+note bottom of RecommendEngine
+  推荐算法引擎
+  基于用户行为和权重
+  的协同过滤算法
+end note
+
+@enduml

@@ -1,0 +1,87 @@
+@startuml 登录注册模块-工具类
+
+' JWT工具类
+class JWTUtils {
+    - {static} SECRET_KEY: String
+    - {static} EXPIRATION_TIME: Long
+    + {static} getToken(claims: Map<String, String>): String
+    + {static} parseToken(token: String): Claims
+    + {static} validateToken(token: String): Boolean
+    + {static} getUserIdFromToken(token: String): String
+    + {static} getRoleTypeFromToken(token: String): String
+}
+
+' 扩展工具类
+class Extension {
+    + {static} isNullOrEmpty(str: String): Boolean
+    + {static} isNotNullOrEmpty(str: String): Boolean
+    + {static} MD5Encrypt(str: String): String
+    + {static} generateRandomCode(length: int): String
+    + {static} validateEmail(email: String): Boolean
+    + {static} validatePhone(phone: String): Boolean
+}
+
+' 微信工具类
+class WeiXinUtils {
+    - {static} APPID: String
+    - {static} SECRET: String
+    - {static} TOKEN_URL: String
+    + {static} GetOpenIdByCode(code: String): String
+    - {static} sendGetRequest(url: String): String
+}
+
+' 系统常量类
+class SysConst {
+    + {static} UserIdClaim: String = "userId"
+    + {static} RoleTypeClaim: String = "roleType"
+    + {static} TOKEN_HEADER: String = "Authorization"
+    + {static} TOKEN_PREFIX: String = "Bearer "
+}
+
+' 缓存工具类
+class CacheManager {
+    - {static} smsCodeCache: Caffeine<String, String>
+    + {static} putSmsCode(phone: String, code: String): void
+    + {static} getSmsCode(phone: String): String
+    + {static} removeSmsCode(phone: String): void
+}
+
+' 关系
+AppUserServiceImpl --> JWTUtils : 使用
+AppUserServiceImpl --> Extension : 使用
+AppUserServiceImpl --> WeiXinUtils : 使用
+AppUserServiceImpl --> SysConst : 使用
+AppUserServiceImpl --> CacheManager : 使用
+
+note right of JWTUtils
+  JWT令牌工具类
+  生成和验证JWT令牌
+  用于用户身份认证
+end note
+
+note right of Extension
+  通用工具类
+  提供字符串判断、
+  MD5加密、验证码生成
+  等常用方法
+end note
+
+note right of WeiXinUtils
+  微信工具类
+  处理微信登录
+  通过code获取openId
+end note
+
+note right of SysConst
+  系统常量类
+  定义JWT声明字段、
+  请求头等常量
+end note
+
+note right of CacheManager
+  缓存管理类
+  使用Caffeine缓存
+  存储短信验证码
+end note
+
+@enduml

@@ -1,0 +1,138 @@
+@startuml 运动管理模块-服务层与控制器
+
+' 运动参考控制器
+class SportController {
+    - SportService SportService
+    - SportMapper SportMapper
+    + List(input: SportPagedInput): PagedResult<SportDto>
+    + Get(input: SportPagedInput): SportDto
+    + CreateOrEdit(input: SportDto): SportDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+}
+
+' 运动参考服务接口
+interface SportService {
+    + List(input: SportPagedInput): PagedResult<SportDto>
+    + Get(input: SportPagedInput): SportDto
+    + CreateOrEdit(input: SportDto): SportDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+}
+
+' 运动参考服务实现类
+class SportServiceImpl {
+    - SportMapper SportMapper
+    + List(input: SportPagedInput): PagedResult<SportDto>
+    + Get(input: SportPagedInput): SportDto
+    + CreateOrEdit(input: SportDto): SportDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+}
+
+' 运动单位控制器
+class SportUnitController {
+    - SportUnitService SportUnitService
+    - SportUnitMapper SportUnitMapper
+    + List(input: SportUnitPagedInput): PagedResult<SportUnitDto>
+    + Get(input: SportUnitPagedInput): SportUnitDto
+    + CreateOrEdit(input: SportUnitDto): SportUnitDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+}
+
+' 运动单位服务接口
+interface SportUnitService {
+    + List(input: SportUnitPagedInput): PagedResult<SportUnitDto>
+    + Get(input: SportUnitPagedInput): SportUnitDto
+    + CreateOrEdit(input: SportUnitDto): SportUnitDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+}
+
+' 运动单位服务实现类
+class SportUnitServiceImpl {
+    - SportUnitMapper SportUnitMapper
+    - SportMapper SportMapper
+    + List(input: SportUnitPagedInput): PagedResult<SportUnitDto>
+    + Get(input: SportUnitPagedInput): SportUnitDto
+    + CreateOrEdit(input: SportUnitDto): SportUnitDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+}
+
+' 运动记录控制器
+class SportRecordController {
+    - SportRecordService SportRecordService
+    - SportRecordMapper SportRecordMapper
+    + List(input: SportRecordPagedInput): PagedResult<SportRecordDto>
+    + Get(input: SportRecordPagedInput): SportRecordDto
+    + CreateOrEdit(input: SportRecordDto): SportRecordDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+    + SportRecordSummary(input: SportRecordPagedInput): SportRecordSummaryDto
+}
+
+' 运动记录服务接口
+interface SportRecordService {
+    + List(input: SportRecordPagedInput): PagedResult<SportRecordDto>
+    + Get(input: SportRecordPagedInput): SportRecordDto
+    + CreateOrEdit(input: SportRecordDto): SportRecordDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+    + SportRecordSummary(input: SportRecordPagedInput): SportRecordSummaryDto
+}
+
+' 运动记录服务实现类
+class SportRecordServiceImpl {
+    - SportRecordMapper SportRecordMapper
+    - SportMapper SportMapper
+    - SportUnitMapper SportUnitMapper
+    - AppUserMapper AppUserMapper
+    + List(input: SportRecordPagedInput): PagedResult<SportRecordDto>
+    + Get(input: SportRecordPagedInput): SportRecordDto
+    + CreateOrEdit(input: SportRecordDto): SportRecordDto
+    + Delete(input: IdInput): void
+    + BatchDelete(input: IdsInput): void
+    + SportRecordSummary(input: SportRecordPagedInput): SportRecordSummaryDto
+}
+
+' 关系
+SportController --> SportService : 依赖
+SportService <|.. SportServiceImpl : 实现
+SportServiceImpl --> SportMapper : 依赖
+SportMapper ..> Sport : 操作
+
+SportUnitController --> SportUnitService : 依赖
+SportUnitService <|.. SportUnitServiceImpl : 实现
+SportUnitServiceImpl --> SportUnitMapper : 依赖
+SportUnitServiceImpl --> SportMapper : 依赖
+SportUnitMapper ..> SportUnit : 操作
+
+SportRecordController --> SportRecordService : 依赖
+SportRecordService <|.. SportRecordServiceImpl : 实现
+SportRecordServiceImpl --> SportRecordMapper : 依赖
+SportRecordServiceImpl --> SportMapper : 依赖
+SportRecordServiceImpl --> SportUnitMapper : 依赖
+SportRecordServiceImpl --> AppUserMapper : 依赖
+SportRecordMapper ..> SportRecord : 操作
+
+note top of SportController
+  运动参考管理控制器
+  RESTful API
+  处理运动参考CRUD操作
+end note
+
+note top of SportUnitController
+  运动单位管理控制器
+  RESTful API
+  处理运动单位CRUD操作
+end note
+
+note top of SportRecordController
+  运动记录管理控制器
+  RESTful API
+  包含运动统计功能
+end note
+
+@enduml
