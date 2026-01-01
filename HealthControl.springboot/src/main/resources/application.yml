@@ -1,0 +1,135 @@
+server:
+  ip: http://localhost:7245
+  tomcat: #tomact 服务器的配置
+    relaxed-query-chars: '|,{,},[,]'  #进行get请求到时候 如何参数包含[,{,},] 认为是正常的
+  port: 7245 # 端口
+spring:
+  #配置邮箱信息
+  mail:
+    username: 3186181452@qq.com
+    password: ojjrcubdijmkdcda
+    host: smtp.qq.com
+    properties:
+      mail:
+        smtp:
+          ssl:
+            enable: true
+  servlet:
+    multipart: #文件的上传配置
+      max-request-size: 10000MB #请求的最大报文长度不能超过10000MB
+      max-file-size: 10024MB #上传的文件最大不能超过10024MB
+  datasource: #数据库的配置
+    username: root #数据库的账号
+    password: 123456 #数据库的密码
+    url: jdbc:mysql://localhost:3306/healthymanagement?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&sessionVariables=sql_mode='STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
+  data: #数据配置
+    redis: #Redis配置
+      host: localhost #Redis服务器地址
+      port: 6379 #Redis服务器端口
+      password: 123456
+      database: 2 #Redis数据库索引（默认为0）
+      timeout: 3000ms #连接超时时间
+      lettuce: #Lettuce连接池配置
+        pool:
+          max-active: 8 #连接池最大连接数（使用负值表示没有限制）
+          max-wait: -1ms #连接池最大阻塞等待时间（使用负值表示没有限制）
+          max-idle: 8 #连接池中的最大空闲连接
+          min-idle: 0 #连接池中的最小空闲连接
+  cache: #缓存配置
+    type: redis #指定缓存类型为Redis
+    redis: #Redis缓存配置
+      time-to-live: 3600000 #缓存过期时间（毫秒），默认1小时
+      cache-null-values: false #是否缓存空值
+      key-prefix: health #缓存key前缀
+      use-key-prefix: true #是否使用key前缀
+  jackson: # json序列号配置
+    property-naming-strategy: UPPER_CAMEL_CASE #设置大写开头的命名风格
+    date-format: yyyy-MM-dd HH:mm:ss #设置标准的时间格式
+    time-zone: Asia/Shanghai #时间对于的时区
+
+mybatis-plus: #操作数据库的ORM框架 mybatis
+  mapper-locations: mapper/*.xml #配置对于的mapper文件位置
+  global-config: #mybatis的全局配置
+    db-config: #数据库的配置
+      table-prefix:   #表前面是否加前缀  如果不配置为空 会导致查询的sql表前面带有特定 前缀
+  configuration:
+    #    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+    map-underscore-to-camel-case: false         #是否转换成大小写
+  type-aliases-package: com.example.web.entity  #实体存储的包位置
+
+#Ai配置
+ai:
+  apikey: sk-77113ac8950b4fc199b05b8550267874
+  apiUrl: https://api.deepseek.com/chat/completions
+  model: deepseek-chat
+  maxToken: 4000
+  temperature: 0.3
+  mockMode: false
+
+#短信配置
+sms:
+  username: hss5656
+  password: Hss13268540709.
+  apiUrl: http://api.smsbao.com/sms
+  mockMode: true
+
+#邮箱配置
+email:
+  from: 3186181452@qq.com  #发件人
+
+#支付宝沙箱配置
+alipay:
+  # 应用ID
+  appId: 9021000158689295
+  # 应用私钥
+  privateKey: MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCytz7exxxNiPNHStXByz8/KCMfp8snIIASU6uiMyOs6ctjYTL/9sHsYw+CZ6XxWCdmyfRL7elHnsudOk90KSZ2WBRga2MQaYTXDsFs6fQXYue03bb4h9LW5Mc8CoxYCPS26UQw0rcznKYIcwgwYvbqE1x+HSpkn1nW7XUXBo+LuqRO0mspeVjt1MW6ZrZOl6DHhQeQQVrx2Gjjenu2B63vIOcXyzcw945tTRmCwH7yYauIOV8BKUy+3hPh5gSoONpFqsiVKm/tSNmaikOMe2wZRzW/ow72vg2R0nso/DE6nGdsIwa+yTmCRf8bjG5xF3VPGBBqygVRS8LkQApCa7P7AgMBAAECggEAJQ/ZauvR08Z95SAA2lKjCB7zwcHTYIbd6G8PnfCLCnXlpvNmVyy+JJ6afcmu4TEN4sQo9IIfKaolwbJw/b726f30I9bBUYsAcHTv6f1OkHcDZD/CjSHluIjzRGFPn4Yj8bbIXHOmaH6o9AGfBiHP4NUpDkJQI1Pklqzh5meG50vxxYrSIGTTWq4cM2snKwU7sU8W3o6toQsh1q7v1dB0touc5R7SJFjNduXNh21iqmwnOf88kz6+ZC/l54/4yBJC3Z1D397xvlMfjRdRcqv9Y6xv19TR1nX/RDDjYmYrENUprTJ/zGf/nbBSU/BXzVPqfBzIHz6VqV8zrIrDqPDv+QKBgQDW5N8FzhtfNhubpe/Fc9fzA2WYfc86u2AB+H+FS2GmP4bngVUNwQxv1oD08bci8yGcAEz0tTu4H4m11YzjwnS/9EO8wxziWZn6jJ80mVrmEI9rTKnKrPTwpsff9PEdb05wBVn/aTwSFB5oC47LYZu+rvy58v191Tn+RTtTQ0YAjQKBgQDU5sQHllfvENiytM8LaPP0PXy5poFXgGzITa9m0M87tf/pYpe0LhGfslSjpg8j6DecI4mqiX81XrxIqSQsjmKSOvKS8oeUcmvWGm2Bn5mZpg7qmNv21E8BHNdEcHVveAuPWD2V+x+kIWYuiWBJMz1BuowpNF8hrUpZu1IW28y4pwKBgH5NgMORs0bPr4RZEEcWYktjqLfq4fzcGn6uBo1ak+c5mVnCCzKNT3kAM0VEOGZjTlK5XoHJb3M1niPwguFu7l3P/GwapYRoM3cuZXht1h44h4MCSR1lcIVtETcRaRHq1MhEbPQQbw0VJBX1DRV+piJ6CPJl3hWyWGaZXFgAx0kVAoGACGDIaBAHh9Xe4TFyUF2h9AOTa+7ceigIn91GwMII1a2002dY1vNVKDapVANN5zjVL2TKnxZoFh6TRDy7urEjueNt9lBq+3GBQtypYId6UOyS+7JmPZFfRojvA7d1N5y+v7ZWPheyyA+0aLJpQpgsmfCQYXK5J6cdHOjdMx8VMFMCgYEAiC0SuYNCjjYPpZWGt7jdnWi5IAzDJWV4A5C+7fNutilr8Qzop5iTBQBwMWbwaSd/CqHfLup4QKKDG8kB3GzD7+jKtYv572QHl3KnsZInPVLVcbQ8YS3Orrgyr/17WHgvb+bActlPXvMCppNUE2DoQp+b0HHDto7aZtJrBYGr25U=
+  # 支付宝公钥
+  publicKey: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxGb6oa18A2KQgq/jTqlPR5bWezoGaZ/Ack+ANOjuwDFxKsPyaLv52wVwXJ+Y6HUS14ixPzWywxIUW9IIy/tDoKXmB5EMrlV/evF0SaNOahTkOtXc7MZtMvDdzSdtWVbfqp4hSPZIOv7ylNErw5w5Dokofx5et6ChE8CC+hYGn3cLIZKboc7vMjM6h8rmjMwMvC3kvFKTI0JUR5FdbkIfLZB+gna7vtihJOLVNySGnlb6u91YgVLVdFCNIz7bcglSAgJq9qIEvYUVKOB6mNGDjmeGxvEKj5GeYBcD1D/FEuWx0ic3/huXUhlNFMdYcsKCu3eBZsH+O8K1SmjYhREO5QIDAQAB
+  # 支付宝网关地址
+  serverUrl: https://openapi.alipaydev.com/gateway.do
+  # 支付通知回调地址
+  notifyUrl: http://localhost:7245/Payment/AlipayNotify
+  # 支付同步返回地址
+  returnUrl: http://localhost:7245/Payment/AlipayReturn
+  # 字符编码
+  charset: UTF-8
+  # 签名方式
+  signType: RSA2
+  # 数据格式
+  format: json
+  # 是否使用沙箱环境
+  sandbox: true
+  # 沙箱环境应用ID
+  sandboxAppId: 9021000158689295
+  # 沙箱环境应用私钥
+  sandboxPrivateKey: MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCytz7exxxNiPNHStXByz8/KCMfp8snIIASU6uiMyOs6ctjYTL/9sHsYw+CZ6XxWCdmyfRL7elHnsudOk90KSZ2WBRga2MQaYTXDsFs6fQXYue03bb4h9LW5Mc8CoxYCPS26UQw0rcznKYIcwgwYvbqE1x+HSpkn1nW7XUXBo+LuqRO0mspeVjt1MW6ZrZOl6DHhQeQQVrx2Gjjenu2B63vIOcXyzcw945tTRmCwH7yYauIOV8BKUy+3hPh5gSoONpFqsiVKm/tSNmaikOMe2wZRzW/ow72vg2R0nso/DE6nGdsIwa+yTmCRf8bjG5xF3VPGBBqygVRS8LkQApCa7P7AgMBAAECggEAJQ/ZauvR08Z95SAA2lKjCB7zwcHTYIbd6G8PnfCLCnXlpvNmVyy+JJ6afcmu4TEN4sQo9IIfKaolwbJw/b726f30I9bBUYsAcHTv6f1OkHcDZD/CjSHluIjzRGFPn4Yj8bbIXHOmaH6o9AGfBiHP4NUpDkJQI1Pklqzh5meG50vxxYrSIGTTWq4cM2snKwU7sU8W3o6toQsh1q7v1dB0touc5R7SJFjNduXNh21iqmwnOf88kz6+ZC/l54/4yBJC3Z1D397xvlMfjRdRcqv9Y6xv19TR1nX/RDDjYmYrENUprTJ/zGf/nbBSU/BXzVPqfBzIHz6VqV8zrIrDqPDv+QKBgQDW5N8FzhtfNhubpe/Fc9fzA2WYfc86u2AB+H+FS2GmP4bngVUNwQxv1oD08bci8yGcAEz0tTu4H4m11YzjwnS/9EO8wxziWZn6jJ80mVrmEI9rTKnKrPTwpsff9PEdb05wBVn/aTwSFB5oC47LYZu+rvy58v191Tn+RTtTQ0YAjQKBgQDU5sQHllfvENiytM8LaPP0PXy5poFXgGzITa9m0M87tf/pYpe0LhGfslSjpg8j6DecI4mqiX81XrxIqSQsjmKSOvKS8oeUcmvWGm2Bn5mZpg7qmNv21E8BHNdEcHVveAuPWD2V+x+kIWYuiWBJMz1BuowpNF8hrUpZu1IW28y4pwKBgH5NgMORs0bPr4RZEEcWYktjqLfq4fzcGn6uBo1ak+c5mVnCCzKNT3kAM0VEOGZjTlK5XoHJb3M1niPwguFu7l3P/GwapYRoM3cuZXht1h44h4MCSR1lcIVtETcRaRHq1MhEbPQQbw0VJBX1DRV+piJ6CPJl3hWyWGaZXFgAx0kVAoGACGDIaBAHh9Xe4TFyUF2h9AOTa+7ceigIn91GwMII1a2002dY1vNVKDapVANN5zjVL2TKnxZoFh6TRDy7urEjueNt9lBq+3GBQtypYId6UOyS+7JmPZFfRojvA7d1N5y+v7ZWPheyyA+0aLJpQpgsmfCQYXK5J6cdHOjdMx8VMFMCgYEAiC0SuYNCjjYPpZWGt7jdnWi5IAzDJWV4A5C+7fNutilr8Qzop5iTBQBwMWbwaSd/CqHfLup4QKKDG8kB3GzD7+jKtYv572QHl3KnsZInPVLVcbQ8YS3Orrgyr/17WHgvb+bActlPXvMCppNUE2DoQp+b0HHDto7aZtJrBYGr25U=
+  # 沙箱环境支付宝公钥
+  sandboxPublicKey: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxGb6oa18A2KQgq/jTqlPR5bWezoGaZ/Ack+ANOjuwDFxKsPyaLv52wVwXJ+Y6HUS14ixPzWywxIUW9IIy/tDoKXmB5EMrlV/evF0SaNOahTkOtXc7MZtMvDdzSdtWVbfqp4hSPZIOv7ylNErw5w5Dokofx5et6ChE8CC+hYGn3cLIZKboc7vMjM6h8rmjMwMvC3kvFKTI0JUR5FdbkIfLZB+gna7vtihJOLVNySGnlb6u91YgVLVdFCNIz7bcglSAgJq9qIEvYUVKOB6mNGDjmeGxvEKj5GeYBcD1D/FEuWx0ic3/huXUhlNFMdYcsKCu3eBZsH+O8K1SmjYhREO5QIDAQAB
+#微信支付配置
+wechat:
+  pay:
+    # 商户号
+    mchId: 1234567890
+    # API密钥
+    apiKey: your_api_key_here
+    # 证书序列号
+    certSerialNo: your_cert_serial_no_here
+    # 证书路径
+    certPath: /path/to/cert/apiclient_cert.p12
+    # 证书密码
+    certPassword: your_cert_password_here
+    # APIv3密钥
+    apiV3Key: your_api_v3_key_here
+    # 小程序AppID
+    appId: your_app_id_here
+    # 小程序AppSecret
+    appSecret: your_app_secret_here
+    # 支付通知回调地址
+    notifyUrl: http://localhost:7245/Payment/WeChatPayNotify
+    # 是否使用沙箱环境
+    sandbox: true
+    # 沙箱环境商户号
+    sandboxMchId: sandbox_mch_id_here
+    # 沙箱环境API密钥
+    sandboxApiKey: sandbox_api_key_here
